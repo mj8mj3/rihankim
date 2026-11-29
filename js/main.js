@@ -211,9 +211,9 @@
     // 예전 NIMBUS 주소는 Garage Project 3의 Object 섹션으로 보낸다.
     if (id === "nimbus") { id = "garage3"; facet = facet || "object"; }
     // 예전 SDF 한 묶음 주소: 1조 분야는 공백[ ]수명 항목으로 보낸다.
-    if (id === "sdf2026" && /^(team1|process)$/.test(facet || "")) { id = "gongbaek"; facet = "branding"; }
-    if (id === "sdf2026" && /^(book|object|research)$/.test(facet || "")) { id = "gongbaek"; facet = facet === "object" ? "product" : facet; }
-    if (id === "sdf2026" && facet === "brand") facet = "identity";
+    if (id === "sdf2026" && /^(team1|book|object|research)$/.test(facet || "")) { id = "gongbaek"; facet = { team1: "branding", book: "book", object: "product", research: "process" }[facet]; }
+    if (id === "sdf2026" && facet) facet = { brand: "identity", overview: "identity", print: "postcards", instagram: "process" }[facet] || facet;
+    if (id === "gongbaek" && facet === "research") facet = "process";
     var w = ALL.filter(function (x) { return x.id === id && !x.card; })[0] || WORKS[0];
     var PAGES = (w.ongoing ? ONGOING : w.school ? SCHOOL : WORKS).filter(function (x) { return !x.card; });
     var i = PAGES.indexOf(w);
