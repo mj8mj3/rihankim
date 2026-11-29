@@ -15,15 +15,15 @@ window.WORKS = [
     medium: "Brand identity, postcards, captions, website",
     role: "Space team (5) — brand identity, postcard & caption system, website design & development",
     site: "https://2ndlab.kr",
-    cover: "sdf/brand_logo_preview.png",
-    hero: { img: "sdf/brand_logo_preview.png" },
+    cover: "sdf/lab_logo_hero.png",
+    hero: { img: "sdf/lab_logo_hero.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 인쇄물, 웹사이트로 묶었다.",
     facets: [
       { id: "identity", label: "Identity", credit: "Brand identity — 김리한 외 1명 (space team)", blocks: [
         { t: "text", ko: [
           "THE SECOND MIGHT BE MORE INTERESTING. 버려진 재료를 두 번째로 들여다보는 디자인 실험실. 숫자 2를 잘라 만든 심볼과 LAB의 획 굵기를 하나로 맞춘 로고, JetBrains Mono와 Noto Sans KR, 다섯 팀의 원재료 색이 돋보이는 무채색 바탕."
         ] },
-        { t: "full", src: "sdf/brand_logo_preview.png" },
+        { t: "pair", src: ["sdf/lab_logo_white.png", "sdf/lab_logo_black.png"] },
         { t: "full", src: "sdf/brand_logo_set.png", cap: "Lockups" },
         { t: "full", src: "sdf/brand_palette.png", narrow: true, cap: "Black #141414 · White · Cloud Dancer #F0EEE9 · point blues" }
       ] },

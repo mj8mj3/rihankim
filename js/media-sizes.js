@@ -1,5 +1,8 @@
 // 자동 생성: 이미지별 WebP 폭 목록과 가장 큰 변형의 크기. scratchpad build_media.sh로 다시 만든다.
-window.MEDIA_SIZES = {"sdf/lab_pc_t1":{"w":[986,1210],"size":[1210,1839]},
+window.MEDIA_SIZES = {"sdf/lab_logo_hero":{"w":[1200,2000],"size":[2000,1125]},
+"sdf/lab_logo_white":{"w":[1200,1600],"size":[1600,1000]},
+"sdf/lab_logo_black":{"w":[1200,1600],"size":[1600,1000]},
+"sdf/lab_pc_t1":{"w":[986,1210],"size":[1210,1839]},
 "sdf/lab_pc_t2":{"w":[986,1210],"size":[1210,1839]},
 "sdf/lab_pc_t3":{"w":[986,1210],"size":[1210,1839]},
 "sdf/lab_pc_t4":{"w":[986,1210],"size":[1210,1839]},
@@ -177,7 +180,6 @@ window.MEDIA_SIZES = {"sdf/lab_pc_t1":{"w":[986,1210],"size":[1210,1839]},
 "bodoni/b1":{"w":[960,1512],"size":[1512,1890]},
 "about/profile":{"w":[982,1966,2358],"size":[2358,2880]},
 "xmf/hero":{"w":[1200,2400,2880],"size":[2880,1274]},
-"sdf/brand_logo_preview":{"w":[1200,2000],"size":[2000,1500]},
 "sdf/brand_logo_set":{"w":[1200,2000],"size":[2000,1454]},
 "sdf/brand_palette":{"w":[706,1176],"size":[1176,2000]},
 
