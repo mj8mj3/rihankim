@@ -215,7 +215,7 @@
         var label = function (s) { return pp(s) + (tr(s) ? " · tracing paper" : ""); };
         var i0 = Math.max(0, b.src.indexOf(b.start)); // 처음 보여 줄 펼침면
         return '<figure class="b-viewer" data-i="' + i0 + '">' +
-          '<div class="b-viewer__stage"><div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[0]) + '" alt=""><img class="b-viewer__img" alt="">' +
+          '<div class="b-viewer__stage"><div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[i0]) + '" alt=""><img class="b-viewer__img" alt="">' +
           '<button class="b-viewer__nav b-viewer__nav--prev" type="button" data-dir="-1" aria-label="Previous">←</button>' +
           '<button class="b-viewer__nav b-viewer__nav--next" type="button" data-dir="1" aria-label="Next">→</button></div></div>' +
           '<p class="b-viewer__count"><span>' + label(b.src[i0]) + "</span> · " + (i0 + 1) + " / " + b.src.length + "</p>" +
