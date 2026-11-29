@@ -171,6 +171,7 @@
           (b.url ? '<a class="more" href="' + b.url + '" target="_blank" rel="noopener">Full version on Instagram ↗</a>' : "") + "</div>" +
           '<figure class="b-reel__video"><video src="' + MEDIA + b.src + '" poster="' + MEDIA + key(b.src) + '-poster.webp" controls muted playsinline preload="metadata"></video></figure></section>';
       case "link":
+        if (b.center) return '<p class="b-link--center"><a class="more" href="' + b.url + '" target="_blank" rel="noopener">' + esc(b.label) + "</a></p>";
         return '<section class="b-text"><p class="b-text__body"><a class="more" href="' + b.url + '" target="_blank" rel="noopener">' + esc(b.label) + "</a></p></section>";
       case "list":
         return '<section class="b-text"><ul class="b-list" lang="ko">' + b.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";

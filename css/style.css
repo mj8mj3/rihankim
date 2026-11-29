@@ -202,7 +202,8 @@ h1, h2, h3, p { margin: 0; }
 .b-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px; }
 .b-phones > div { flex: 0 1 340px; border: 1px solid rgba(0, 0, 0, .08); border-radius: 18px; overflow: hidden; background: #fff; }
 .b-phones img { display: block; width: 100%; height: auto; }
-.b-phones figcaption { flex-basis: 100%; color: var(--mute); margin-top: 4px; }
+.b-phones figcaption { flex-basis: 100%; color: var(--mute); margin-top: 4px; text-align: center; }
+.b-link--center { text-align: center; margin: 0; }
 .b-pages { display: grid; gap: 10px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .b-pages a { display: block; background: #fff; cursor: zoom-in; }
 .b-pages img { display: block; width: 100%; height: auto; }

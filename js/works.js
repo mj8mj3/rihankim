@@ -27,7 +27,7 @@ window.WORKS = [
       { t: "full", src: "sdf/web3_pc_main.png", max: 1280 },
       { t: "full", src: "sdf/web3_pc_team1.png", max: 1280 },
       { t: "phones", src: ["sdf/web3_m_main.png", "sdf/web3_m_team1.png", "sdf/web3_m_team3.png"], cap: "2ndlab.kr — design & development" },
-      { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗" }
+      { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗", center: true }
     ]
   },
   {
