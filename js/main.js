@@ -202,15 +202,21 @@
         return '<figure class="b-row b-row--' + b.src.length + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, b.src.length === 2 ? HALF : THIRD) + "</div>"; }).join("") + cap(b) + "</figure>";
       case "grid":
         return '<figure class="b-grid" style="--cols:' + (b.cols || 4) + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 50vw, " + Math.round(100 / (b.cols || 4)) + "vw") + "</div>"; }).join("") + cap(b) + "</figure>";
+      case "phones":
+        // 폰 화면 캡처: 실제 폰 크기 정도로, 가운데에 나란히.
+        return '<figure class="b-phones"><div class="b-phones__set">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 30vw, 400px") + "</div>"; }).join("") + "</div>" + cap(b) + "</figure>";
+      case "mosaic":
+        // 큰 사진 1장 + 작은 사진 2장 비대칭 배치. rev면 큰 사진이 오른쪽.
+        return '<figure class="b-mosaic' + (b.rev ? " b-mosaic--rev" : "") + '">' + b.src.map(function (s, i) { return '<div class="b-mosaic__' + (i ? "s" : "l") + '">' + media(s, "", false, i ? "(max-width: 600px) 100vw, 33vw" : "(max-width: 600px) 100vw, 66vw") + "</div>"; }).join("") + cap(b) + "</figure>";
       case "pages": {
         // 책 펼침면 뷰어: 큰 펼침면 1장 + 이전/다음 + 작은 썸네일 띠. 트레이싱지 쪽은 반투명 합성본이며 따로 표시한다.
         var pp = function (s) { var m = s.match(/s(\d+)-(\d+)/); return m ? "pp. " + (+m[1]) + "–" + (+m[2]) : ""; };
         var tr = function (s) { return (b.tracing || []).indexOf(key(s)) >= 0; };
         var label = function (s) { return pp(s) + (tr(s) ? " · tracing paper" : ""); };
         return '<figure class="b-viewer" data-i="0">' +
-          '<div class="b-viewer__stage"><button class="b-viewer__nav" type="button" data-dir="-1" aria-label="Previous">←</button>' +
-          '<div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[0]) + '" alt=""><img class="b-viewer__img" alt=""></div>' +
-          '<button class="b-viewer__nav" type="button" data-dir="1" aria-label="Next">→</button></div>' +
+          '<div class="b-viewer__stage"><div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[0]) + '" alt=""><img class="b-viewer__img" alt="">' +
+          '<button class="b-viewer__nav b-viewer__nav--prev" type="button" data-dir="-1" aria-label="Previous">←</button>' +
+          '<button class="b-viewer__nav b-viewer__nav--next" type="button" data-dir="1" aria-label="Next">→</button></div></div>' +
           '<p class="b-viewer__count"><span>' + label(b.src[0]) + "</span> · 1 / " + b.src.length + "</p>" +
           '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" class="' + (tr(s) ? "is-tracing" : "") + '" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + label(s) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
       }
@@ -284,6 +290,8 @@
       (w.ongoing ? '<a href="./#ongoing"><small>Index</small><span>Ongoing</span></a>' : w.school ? '<a href="./#small"><small>Index</small><span>Small Works</span></a>' : '<a href="./#works"><small>Index</small><span>All works</span></a>') +
       '<a href="work.html?id=' + next.id + '"><small>Next — ' + num(next) + '</small><span lang="ko">' + esc(next.title) + "</span></a></nav>";
     root.innerHTML = html;
+    // grid: 12칼럼 정렬 모드(SDF 두 페이지). 모든 블록 가장자리를 칼럼 선에 맞춘다.
+    root.classList.toggle("work--grid", !!w.grid);
   }
 
   // ---------- Press ----------

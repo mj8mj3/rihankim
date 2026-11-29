@@ -4,6 +4,7 @@
 window.WORKS = [
   {
     id: "sdf2026",
+    grid: true,
     tag: "Branding·Web",
     title: "2nd LAB",
     titleEn: "SDF 2026 — Joint booth identity",
@@ -19,19 +20,18 @@ window.WORKS = [
     hero: { img: "sdf/lab_thumb_b.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
-      { t: "full", src: "sdf/lab_booth.png", max: 1024, cap: "Booth — COEX Hall A, E-09" },
-      { t: "full", src: "sdf/lab_booth_layout.png", narrow: true, cap: "Final booth layout, 3 × 6 m — space team" },
+      { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
       { t: "pair", src: ["sdf/lab_logo_white.svg", "sdf/lab_logo_black.svg"] },
       { t: "grid", cols: 5, src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png", "sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
-      { t: "full", src: "sdf/web3_pc_main.png", max: 1280 },
-      { t: "full", src: "sdf/web3_pc_team1.png", max: 1280 },
+      { t: "pair", src: ["sdf/web3_pc_main.png", "sdf/web3_pc_team1.png"] },
       { t: "phones", src: ["sdf/web3_m_main.png", "sdf/web3_m_team1.png", "sdf/web3_m_team3.png"], cap: "2ndlab.kr — design & development" },
       { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗", center: true }
     ]
   },
   {
     id: "gongbaek",
+    grid: true,
     tag: "Branding·Editorial·Product",
     title: "공백[ ]수명",
     titleEn: "Empty [ ] Lifespan — 2nd LAB Team 1",
@@ -42,19 +42,18 @@ window.WORKS = [
     medium: "Basket series (heat-pressed fishing net), brand identity, book (257 × 182 mm, 90 pp.), postcard, films",
     role: "Team 1 — branding, book editing & layout, photography",
     cover: "sdf/t1_basket_scene.png",
-    hero: { img: "sdf/t1_basket_scene.png", tall: true },
+    hero: { img: "sdf/t1_film_seat.jpg" },
     line: "목포의 폐어망 세 겹을 열로 압착해 만든 바스켓. 바다에서 잡던 소재가 일상에서 담는 사물이 된다.",
     blocks: [
-      { t: "full", src: "sdf/t1_film_seat.jpg", max: 960 },
+      { t: "pair", src: ["sdf/t1_basket_scene.png", "sdf/lab_pc_t1.png"], cap: "Basket 001 · 002 / postcard, 100 × 152 mm" },
       { t: "pair", src: ["sdf/t1_film_hold.jpg", "sdf/t1_film_fence.jpg"] },
       { t: "pair", src: ["sdf/t1_logo_white.png", "sdf/t1_logo_blue.png"] },
-      { t: "grid", cols: 3, src: ["sdf/lab_pc_t1.png"], cap: "Postcard, 100 × 152 mm" },
       { t: "yt", id: "6r6o7QaCbZw", center: true, ar: "4 / 3", max: 960, cap: "Brand film" },
       { t: "yt", id: "WX-O4_-msHo", center: true, ar: "16 / 9", max: 1200, cap: "Documentary" },
       { t: "mosaic", src: ["sdf/field/DSC00863.jpg", "sdf/field/DSC09989.jpg", "sdf/field/DSC00924.jpg"] },
       { t: "trio", src: ["sdf/field/DSC09961.jpg", "sdf/field/DSC00014.jpg", "sdf/field/DSC02647.jpg"] },
       { t: "mosaic", rev: true, src: ["sdf/field/DSC00024.jpg", "sdf/field/DSC01047.jpg", "sdf/field/IMG_7316.jpg"], cap: "Field research — 목포, 2026" },
-      { t: "full", src: "sdf/bk/cover.png", max: 960, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
+      { t: "full", src: "sdf/bk/cover.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
       { t: "pages", src: [
           "sdf/bk/s02-03.png",
           "sdf/bk/s04-05.png",
