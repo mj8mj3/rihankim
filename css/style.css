@@ -225,7 +225,10 @@ h1, h2, h3, p { margin: 0; }
 .b-row figcaption, .b-grid figcaption, .b-full figcaption { grid-column: 1 / -1; color: var(--mute); margin-top: 4px; }
 .b-yt { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--gut); }
 .b-yt__frame { grid-column: 2; aspect-ratio: 16 / 9; background: #000; }
-.b-yt__frame iframe { width: 100%; height: 100%; }
+.b-yt__frame iframe { width: 100%; height: 100%; display: block; border: 0; }
+.b-yt--center { display: block; margin: 96px auto; }
+.b-yt--center .b-yt__frame { grid-column: auto; width: 100%; }
+.b-yt--center figcaption { color: var(--mute); margin-top: 8px; }
 .b-process { border-top: 1px solid var(--line); padding-top: 14px !important; display: grid; gap: 32px; margin-left: var(--gut); margin-right: var(--gut); padding-left: 0 !important; padding-right: 0 !important; }
 .b-process .label { color: var(--mute); }
 .b-process ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gut); }

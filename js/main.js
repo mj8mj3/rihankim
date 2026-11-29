@@ -215,6 +215,8 @@
           '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" class="' + (tr(s) ? "is-tracing" : "") + '" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + label(s) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
       }
       case "yt":
+        // center: 페이지 가운데, ar(가로/세로)과 max(px)로 실제 영상 비율·크기에 맞춘다.
+        if (b.center) return '<figure class="b-yt b-yt--center" style="max-width:' + (b.max || 1200) + 'px"><div class="b-yt__frame" style="aspect-ratio:' + (b.ar || "16 / 9") + '">' + '<iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + cap(b) + "</figure>";
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
       case "process":
         return '<section class="b-process"><h2 class="label">' + esc(b.h || "Process") + "</h2><ol>" + b.steps.map(function (s, i) {
