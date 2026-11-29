@@ -1,6 +1,6 @@
 // 자동 생성: 이미지별 WebP 폭 목록과 가장 큰 변형의 크기. scratchpad build_media.sh로 다시 만든다.
-window.MEDIA_SIZES = {"sdf/lab_thumb_a2":{"w":[1200,2000],"size":[2000,1125]},
-"sdf/lab_thumb_a2_card":{"w":[1200,1600],"size":[1600,2000]},
+window.MEDIA_SIZES = {"sdf/lab_thumb_b":{"w":[1200,2000],"size":[2000,1125]},
+"sdf/lab_thumb_b_card":{"w":[1200,1600],"size":[1600,2000]},
 "sdf/lab_booth":{"w":[1024],"size":[1024,768]},
 "sdf/lab_booth_layout":{"w":[1200,2000],"size":[2000,1496]},
 "sdf/bk/cover":{"w":[1200,1435],"size":[1435,1032]},
