@@ -21,7 +21,7 @@ window.WORKS = [
     blocks: [
       { t: "full", src: "sdf/lab_booth.png", max: 1024, cap: "Booth — COEX Hall A, E-09" },
       { t: "full", src: "sdf/lab_booth_layout.png", narrow: true, cap: "Final booth layout, 3 × 6 m — space team" },
-      { t: "pair", src: ["sdf/lab_logo_white.png", "sdf/lab_logo_black.png"] },
+      { t: "pair", src: ["sdf/lab_logo_white.svg", "sdf/lab_logo_black.svg"] },
       { t: "grid", cols: 5, src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png", "sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
       { t: "full", src: "sdf/web3_pc_main.png", max: 1280 },
