@@ -175,7 +175,8 @@
       case "list":
         return '<section class="b-text"><ul class="b-list" lang="ko">' + b.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
       case "full":
-        return '<figure class="b-full' + (b.narrow ? " b-full--narrow" : "") + '">' + media(b.src, "", false, b.narrow ? "(max-width: 1100px) 100vw, 1100px" : "100vw") + cap(b) + "</figure>";
+        // max: 원본이 작은 사진은 그 폭(px) 이상으로 늘리지 않는다.
+        return '<figure class="b-full' + (b.narrow ? " b-full--narrow" : "") + (b.max ? " b-full--max" : "") + '"' + (b.max ? ' style="max-width:' + b.max + 'px"' : "") + ">" + media(b.src, "", false, b.max ? "(max-width: " + b.max + "px) 100vw, " + b.max + "px" : b.narrow ? "(max-width: 1100px) 100vw, 1100px" : "100vw") + cap(b) + "</figure>";
       case "pair":
       case "trio":
         return '<figure class="b-row b-row--' + b.src.length + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, b.src.length === 2 ? HALF : THIRD) + "</div>"; }).join("") + cap(b) + "</figure>";
