@@ -44,6 +44,29 @@
     document.body.appendChild(box);
     box.querySelector("button").focus();
   }
+  // 책 띠(A): 화살표로 한 화면씩 넘긴다.
+  document.addEventListener("click", function (e) {
+    var bt = e.target.closest && e.target.closest(".b-strip__nav button");
+    if (!bt) return;
+    var tr = bt.closest(".b-strip").querySelector(".b-strip__track");
+    tr.scrollBy({ left: +bt.getAttribute("data-dir") * tr.clientWidth * 0.8, behavior: "smooth" });
+  });
+  // 책 뷰어(B): 이전/다음, 아래 썸네일로 바로 가기.
+  function viewerGo(v, i) {
+    var th = v.querySelectorAll(".b-viewer__thumbs button"); i = (i + th.length) % th.length;
+    v.setAttribute("data-i", i);
+    v.querySelector(".b-viewer__img").src = th[i].getAttribute("data-full");
+    v.querySelector(".b-viewer__count").innerHTML = "<span>" + th[i].getAttribute("data-pp") + "</span> · " + (i + 1) + " / " + th.length;
+    th.forEach(function (x, j) { if (j === i) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+    th[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }
+  document.addEventListener("click", function (e) {
+    var v = e.target.closest && e.target.closest(".b-viewer");
+    if (!v) return;
+    var nav = e.target.closest(".b-viewer__nav"), th = e.target.closest(".b-viewer__thumbs button");
+    if (nav) viewerGo(v, +v.getAttribute("data-i") + +nav.getAttribute("data-dir"));
+    else if (th) { e.preventDefault(); e.stopPropagation(); viewerGo(v, +th.getAttribute("data-i")); }
+  }, true);
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-full]");
     if (t) { e.preventDefault(); lightbox(t.getAttribute("data-full")); }
@@ -183,17 +206,21 @@
         return '<figure class="b-row b-row--' + b.src.length + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, b.src.length === 2 ? HALF : THIRD) + "</div>"; }).join("") + cap(b) + "</figure>";
       case "grid":
         return '<figure class="b-grid" style="--cols:' + (b.cols || 4) + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 50vw, " + Math.round(100 / (b.cols || 4)) + "vw") + "</div>"; }).join("") + cap(b) + "</figure>";
-      case "pages":
-        // 책 전체 페이지: 작은 썸네일을 한 블록에 모으고, 누르면 크게 본다.
-        return '<figure class="b-pages">' + b.src.map(function (s) {
-          return '<a href="' + largest(s) + '" data-full="' + largest(s) + '">' + media(s, "", false, "(max-width: 600px) 50vw, (max-width: 900px) 25vw, 17vw") + "</a>";
-        }).join("") + cap(b) + "</figure>";
-      case "phones":
-        // 폰 화면 캡처: 실제 폰 크기 정도로 작게, 가운데에 나란히.
-        return '<figure class="b-phones">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 30vw, 340px") + "</div>"; }).join("") + cap(b) + "</figure>";
-      case "mosaic":
-        // 큰 사진 1장 + 작은 사진 2장 비대칭 배치. rev면 큰 사진이 오른쪽.
-        return '<figure class="b-mosaic' + (b.rev ? " b-mosaic--rev" : "") + '">' + b.src.map(function (s, i) { return '<div class="b-mosaic__' + (i ? "s" : "l") + '">' + media(s, "", false, i ? "(max-width: 600px) 100vw, 33vw" : "(max-width: 600px) 100vw, 66vw") + "</div>"; }).join("") + cap(b) + "</figure>";
+      case "pages": {
+        // 책 펼침면 모두 보기. 기본은 가로 스크롤 띠(A), 주소에 &book=b면 큰 뷰어(B).
+        var pp = function (s) { var m = s.match(/s(\d+)-(\d+)/); return m ? "pp. " + (+m[1]) + "–" + (+m[2]) : ""; };
+        if (/[?&]book=b(&|$)/.test(location.search)) {
+          return '<figure class="b-viewer" data-i="0">' +
+            '<div class="b-viewer__stage"><button class="b-viewer__nav" type="button" data-dir="-1" aria-label="Previous">←</button>' +
+            '<img class="b-viewer__img" src="' + largest(b.src[0]) + '" alt="">' +
+            '<button class="b-viewer__nav" type="button" data-dir="1" aria-label="Next">→</button></div>' +
+            '<p class="b-viewer__count"><span>' + pp(b.src[0]) + "</span> · 1 / " + b.src.length + "</p>" +
+            '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + pp(s) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
+        }
+        return '<figure class="b-strip"><div class="b-strip__track">' + b.src.map(function (s) {
+          return '<a class="b-strip__item" href="' + largest(s) + '" data-full="' + largest(s) + '">' + media(s, "", false, "800px") + "<span>" + pp(s) + "</span></a>";
+        }).join("") + '</div><div class="b-strip__nav"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div>' + cap(b) + "</figure>";
+      }
       case "yt":
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
       case "process":
