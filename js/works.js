@@ -15,8 +15,8 @@ window.WORKS = [
     medium: "Logo, postcards, captions, website",
     role: "Space team — brand identity, postcards & captions, website design & development",
     site: "https://2ndlab.kr",
-    cover: "sdf/lab_logo_hero.png",
-    hero: { img: "sdf/lab_logo_hero.png" },
+    cover: "sdf/lab_thumb_a_card.png",
+    hero: { img: "sdf/lab_thumb_a.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
       { t: "pair", src: ["sdf/lab_logo_white.png", "sdf/lab_logo_black.png"] },
