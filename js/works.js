@@ -17,7 +17,7 @@ window.WORKS = [
     role: "Space team — brand identity, postcards & captions, website design & development",
     site: "https://2ndlab.kr",
     cover: "sdf/lab_thumb_b_card.png",
-    hero: { img: "sdf/lab_thumb_b.png" },
+    hero: { img: "sdf/lab_hero_pc.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
       { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
@@ -53,8 +53,8 @@ window.WORKS = [
       { t: "mosaic", src: ["sdf/field/DSC00863.jpg", "sdf/field/DSC09989.jpg", "sdf/field/DSC00924.jpg"] },
       { t: "trio", src: ["sdf/field/DSC09961.jpg", "sdf/field/DSC00014.jpg", "sdf/field/DSC02647.jpg"] },
       { t: "mosaic", rev: true, src: ["sdf/field/DSC00024.jpg", "sdf/field/DSC01047.jpg", "sdf/field/IMG_7316.jpg"], cap: "Field research — 목포, 2026" },
-      { t: "full", src: "sdf/bk/cover.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
-      { t: "pages", src: [
+      { t: "full", src: "sdf/bk/cover_mock.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
+      { t: "pages", start: "sdf/bk/s06-07.png", src: [
           "sdf/bk/s02-03.png",
           "sdf/bk/s04-05.png",
           "sdf/bk/s06-07.png",

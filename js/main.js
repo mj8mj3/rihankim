@@ -213,12 +213,13 @@
         var pp = function (s) { var m = s.match(/s(\d+)-(\d+)/); return m ? "pp. " + (+m[1]) + "–" + (+m[2]) : ""; };
         var tr = function (s) { return (b.tracing || []).indexOf(key(s)) >= 0; };
         var label = function (s) { return pp(s) + (tr(s) ? " · tracing paper" : ""); };
-        return '<figure class="b-viewer" data-i="0">' +
+        var i0 = Math.max(0, b.src.indexOf(b.start)); // 처음 보여 줄 펼침면
+        return '<figure class="b-viewer" data-i="' + i0 + '">' +
           '<div class="b-viewer__stage"><div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[0]) + '" alt=""><img class="b-viewer__img" alt="">' +
           '<button class="b-viewer__nav b-viewer__nav--prev" type="button" data-dir="-1" aria-label="Previous">←</button>' +
           '<button class="b-viewer__nav b-viewer__nav--next" type="button" data-dir="1" aria-label="Next">→</button></div></div>' +
-          '<p class="b-viewer__count"><span>' + label(b.src[0]) + "</span> · 1 / " + b.src.length + "</p>" +
-          '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" class="' + (tr(s) ? "is-tracing" : "") + '" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + label(s) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
+          '<p class="b-viewer__count"><span>' + label(b.src[i0]) + "</span> · " + (i0 + 1) + " / " + b.src.length + "</p>" +
+          '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" class="' + (tr(s) ? "is-tracing" : "") + '" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + label(s) + '"' + (i === i0 ? ' aria-current="true"' : "") + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
       }
       case "yt":
         // center: 페이지 가운데, ar(가로/세로)과 max(px)로 실제 영상 비율·크기에 맞춘다.
