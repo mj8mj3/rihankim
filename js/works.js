@@ -12,51 +12,21 @@ window.WORKS = [
     place: "코엑스 1층 A홀 E-09, 서울",
     exhibition: "서울디자인페스티벌 2026 (SDF 2026)",
     organizer: "Collaboration with LAB.CRETE",
-    medium: "Brand identity, postcards, captions, website",
-    role: "Space team (5) — brand identity, postcard & caption system, website design & development",
+    medium: "Logo, postcards, captions, website",
+    role: "Space team — brand identity, postcards & captions, website design & development",
     site: "https://2ndlab.kr",
     cover: "sdf/lab_logo_hero.png",
     hero: { img: "sdf/lab_logo_hero.png" },
-    line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 인쇄물, 웹사이트로 묶었다.",
-    facets: [
-      { id: "identity", label: "Identity", credit: "Brand identity — 김리한 외 1명 (space team)", blocks: [
-        { t: "text", ko: [
-          "THE SECOND MIGHT BE MORE INTERESTING. 버려진 재료를 두 번째로 들여다보는 디자인 실험실. 숫자 2를 잘라 만든 심볼과 LAB의 획 굵기를 하나로 맞춘 로고, JetBrains Mono와 Noto Sans KR, 다섯 팀의 원재료 색이 돋보이는 무채색 바탕."
-        ] },
-        { t: "pair", src: ["sdf/lab_logo_white.png", "sdf/lab_logo_black.png"] },
-        { t: "full", src: "sdf/brand_logo_set.png", cap: "Lockups" },
-        { t: "full", src: "sdf/brand_palette.png", narrow: true, cap: "Black #141414 · White · Cloud Dancer #F0EEE9 · point blues" }
-      ] },
-      { id: "postcards", label: "Postcards", credit: "Postcard system — 김리한", blocks: [
-        { t: "text", ko: [
-          "다섯 팀의 엽서, 100 × 152 mm, 아트지 300g. 로고 자리와 정보 칸을 통일해 한 묶음으로 읽히게 했다."
-        ] },
-        { t: "pair", src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png"] },
-        { t: "trio", src: ["sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Team 1–5 — 공백[ ]수명 · TTT workshop · hococ · TeraTg · NEUL" }
-      ] },
-      { id: "captions", label: "Captions", credit: "Caption system — 김리한", blocks: [
-        { t: "text", ko: [
-          "부스의 오브제 캡션. 이름, 팀 로고, 재료·크기, 짧은 설명과 2ndlab.kr로 이어지는 QR을 한 판에 담아 5T 아크릴 프레임에 넣었다."
-        ] },
-        { t: "full", src: "sdf/lab_captions_obj.png", narrow: true },
-        { t: "grid", cols: 3, src: ["sdf/lab_caption_qr.png"], cap: "QR caption — Mac zone" }
-      ] },
-      { id: "web", label: "Web", credit: "Design & development — 김리한", blocks: [
-        { t: "text", ko: [
-          "2ndlab.kr — 메인 한 쪽과 다섯 팀 페이지. 팀마다 다큐멘터리, 브랜드 필름, 소개가 들어가고, 숫자 키 1~5로 팀을 오간다. 2026년 11월 20일 공개."
-        ] },
-        { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗" },
-        { t: "full", src: "sdf/web2_pc_main.png" },
-        { t: "pair", src: ["sdf/web2_pc_team1.png", "sdf/web2_pc_team3.png"] },
-        { t: "grid", cols: 4, src: ["sdf/web2_m_main.png", "sdf/web2_m_team1.png"], cap: "Mobile" }
-      ] },
-      { id: "process", label: "Process", credit: "2nd LAB space team (5)", blocks: [
-        { t: "text", ko: [
-          "「Design Challenge[캡스톤 디자인]」 다섯 팀이 서울디자인페스티벌 2026에서 조립 부스 두 칸(3 × 6 m)을 함께 썼다. 각 팀에서 한 명씩 모인 공간팀이 부스와 전체 브랜딩을 맡았고, 김리한은 브랜딩을 맡았다. 로고 가이드와 부스 3D 도면."
-        ] },
-        { t: "pair", src: ["sdf/lab_logo_board.png", "sdf/lab_booth_plan.png"], cap: "Logo guide / booth plan by the space team" },
-        { t: "link", url: "https://www.instagram.com/second.lab_sdf/", label: "Instagram — @second.lab_sdf ↗" }
-      ] }
+    line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
+    blocks: [
+      { t: "pair", src: ["sdf/lab_logo_white.png", "sdf/lab_logo_black.png"] },
+      { t: "pair", src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png"] },
+      { t: "trio", src: ["sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
+      { t: "full", src: "sdf/lab_captions_obj.png", narrow: true, cap: "Object captions" },
+      { t: "full", src: "sdf/web2_pc_main.png" },
+      { t: "pair", src: ["sdf/web2_pc_team1.png", "sdf/web2_pc_team3.png"] },
+      { t: "grid", cols: 4, src: ["sdf/web2_m_main.png", "sdf/web2_m_team1.png"], cap: "2ndlab.kr — design & development" },
+      { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗" }
     ]
   },
   {
@@ -65,60 +35,67 @@ window.WORKS = [
     title: "공백[ ]수명",
     titleEn: "Empty [ ] Lifespan — 2nd LAB Team 1",
     year: 2026,
-    period: "2026.08–11 · exhibited 2026.11.26–11.29",
+    period: "2026.11.26–11.29",
     place: "코엑스 1층 A홀 E-09, 서울",
     exhibition: "서울디자인페스티벌 2026 (SDF 2026) — 2nd LAB",
-    medium: "Basket series (heat-pressed fishing net), brand identity, process book (90 pp.), postcard, documentary & brand film",
-    role: "Team 1 (5) — branding (BI), process book editing & layout, field photography",
+    medium: "Basket series (heat-pressed fishing net), brand identity, book (257 × 182 mm, 90 pp.), postcard, films",
+    role: "Team 1 — branding, book editing & layout, photography",
     cover: "sdf/t1_basket_scene.png",
     hero: { img: "sdf/t1_basket_scene.png" },
-    line: "목포의 폐어망으로 만든 바스켓. 쓰임을 다했다고 선언된 뒤에도 남아 있는 시간, '공백수명'을 들여다본다.",
-    facets: [
-      { id: "product", label: "Product", credit: "Team 1 — Basket series", blocks: [
-        { t: "text", ko: [
-          "폐어망 세 겹을 열로 압착한 서피스로 만든 바스켓 시리즈. 바다에서 잡던 소재가 일상에서 담는 사물이 된다. Basket 001(120 × 95 × 210 mm)은 그물 수선 도구를, Basket 002(230 × 190 × 180 mm)는 새참을 담는다. 어망, 로프, D링, 카라비너, 바이어스 테이프."
-        ] },
-        { t: "full", src: "sdf/t1_film_seat.jpg" },
-        { t: "pair", src: ["sdf/t1_film_hold.jpg", "sdf/t1_film_fence.jpg"] },
-        { t: "full", src: "sdf/t1_b2.jpg" },
-        { t: "full", src: "sdf/t1_b1.jpg" },
-        { t: "pair", src: ["sdf/t1_b1_detail.jpg", "sdf/t1_b2_detail.jpg"], cap: "Basket 001 / 002 — details" }
-      ] },
-      { id: "film", label: "Film", credit: "Team 1", blocks: [
-        { t: "text", ko: [
-          "브랜드 필름은 폐어망이 바스켓이 되는 과정을, 다큐멘터리는 목포의 사람들과 폐어망의 생애를 따라간다."
-        ] },
-        { t: "yt", id: "6r6o7QaCbZw" },
-        { t: "trio", src: ["sdf/t1_film_texture.jpg", "sdf/t1_film_cut.jpg", "sdf/t1_film_sew.jpg"], cap: "Brand film stills" },
-        { t: "yt", id: "WX-O4_-msHo" },
-        { t: "trio", src: ["sdf/t1_film_mokpo.jpg", "sdf/t1_film_buoy.jpg", "sdf/t1_film_net.jpg"], cap: "Documentary stills — 목포" }
-      ] },
-      { id: "book", label: "Process Book", credit: "Editing & layout — 김리한 외 1명", blocks: [
-        { t: "text", ko: [
-          "「공백[ ]수명」 프로세스 북. 257 × 182 mm 가로형, 90쪽, 스노우지 180g에 트레이싱지 7장, PUR 무선제본. 현장 사진은 차가운 톤으로, 제품과 소재 사진은 원래 색으로 두었다."
-        ] },
-        { t: "full", src: "sdf/book2_06-07.png" },
-        { t: "full", src: "sdf/book2_08-09.png" },
-        { t: "full", src: "sdf/book2_60-61.png" },
-        { t: "pair", src: ["sdf/book2_32-33.png", "sdf/book2_52-53.png"] },
-        { t: "pair", src: ["sdf/book2_42-43.png", "sdf/book2_86-87.png"] },
-        { t: "full", src: "sdf/book2_76-77.png" },
-        { t: "pair", src: ["sdf/book2_72-73.png", "sdf/book2_74-75.png"], cap: "Spreads from the final print file" }
-      ] },
-      { id: "branding", label: "Branding", credit: "Team 1 BI — 김리한 외 1명", blocks: [
-        { t: "text", ko: [
-          "공백수명(Empty Lifespan)은 인간의 기준에서 쓸모를 잃었다고 선언된 뒤에도 물질과 기능이 남아 있는 시간이다. 로고는 '공백'과 '수명' 사이를 대괄호로 비웠다 — 아직 채워지지 않은, 무엇이든 채워질 수 있는 자리. 슬로건 '공백 너머의 수명을 바라보다', 서체 MaruBuri와 Pretendard, 색 #3F649C · #6DACE7."
-        ] },
-        { t: "full", src: "sdf/t1_logo_meaning.jpg" },
-        { t: "grid", cols: 3, src: ["sdf/lab_pc_t1.png"], cap: "Postcard — 100 × 152 mm" }
-      ] },
-      { id: "process", label: "Process", credit: "Team 1 · photography mostly 김리한", blocks: [
-        { t: "text", ko: [
-          "목포 북항·남항의 폐어망 집하장과 그물 수선 현장을 두 차례 기록하고(2026.09, 10), 열압착을 포함한 소재 실험과 스트랩·서피스·1:1 페이퍼 목업을 거쳐 형태를 정했다."
-        ] },
-        { t: "trio", src: ["sdf/rs01.jpg", "sdf/rs07.jpg", "sdf/rs10.jpg"] },
-        { t: "trio", src: ["sdf/t1_mock_strap.jpg", "sdf/t1_mock_surface.jpg", "sdf/book2_70-71.png"], cap: "Field research / mockups / material tests" }
-      ] }
+    line: "목포의 폐어망 세 겹을 열로 압착해 만든 바스켓. 바다에서 잡던 소재가 일상에서 담는 사물이 된다.",
+    blocks: [
+      { t: "full", src: "sdf/t1_film_seat.jpg" },
+      { t: "pair", src: ["sdf/t1_film_hold.jpg", "sdf/t1_film_fence.jpg"] },
+      { t: "pair", src: ["sdf/t1_logo_white.png", "sdf/t1_logo_blue.png"] },
+      { t: "grid", cols: 3, src: ["sdf/lab_pc_t1.png"], cap: "Postcard, 100 × 152 mm" },
+      { t: "yt", id: "6r6o7QaCbZw" },
+      { t: "yt", id: "WX-O4_-msHo" },
+      { t: "full", src: "sdf/bk/cover.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
+      { t: "pages", src: [
+          "sdf/bk/s02-03.png",
+          "sdf/bk/s04-05.png",
+          "sdf/bk/s06-07.png",
+          "sdf/bk/s08-09.png",
+          "sdf/bk/s10-11.png",
+          "sdf/bk/s12-13.png",
+          "sdf/bk/s14-15.png",
+          "sdf/bk/s16-17.png",
+          "sdf/bk/s18-19.png",
+          "sdf/bk/s20-21.png",
+          "sdf/bk/s22-23.png",
+          "sdf/bk/s24-25.png",
+          "sdf/bk/s26-27.png",
+          "sdf/bk/s28-29.png",
+          "sdf/bk/s30-31.png",
+          "sdf/bk/s32-33.png",
+          "sdf/bk/s34-35.png",
+          "sdf/bk/s36-37.png",
+          "sdf/bk/s38-39.png",
+          "sdf/bk/s40-41.png",
+          "sdf/bk/s42-43.png",
+          "sdf/bk/s44-45.png",
+          "sdf/bk/s46-47.png",
+          "sdf/bk/s48-49.png",
+          "sdf/bk/s50-51.png",
+          "sdf/bk/s52-53.png",
+          "sdf/bk/s54-55.png",
+          "sdf/bk/s56-57.png",
+          "sdf/bk/s58-59.png",
+          "sdf/bk/s60-61.png",
+          "sdf/bk/s62-63.png",
+          "sdf/bk/s64-65.png",
+          "sdf/bk/s66-67.png",
+          "sdf/bk/s68-69.png",
+          "sdf/bk/s70-71.png",
+          "sdf/bk/s72-73.png",
+          "sdf/bk/s74-75.png",
+          "sdf/bk/s76-77.png",
+          "sdf/bk/s78-79.png",
+          "sdf/bk/s80-81.png",
+          "sdf/bk/s82-83.png",
+          "sdf/bk/s84-85.png",
+          "sdf/bk/s86-87.png"
+        ], cap: "All spreads — click to enlarge" }
     ]
   },
   {

@@ -181,6 +181,11 @@
         return '<figure class="b-row b-row--' + b.src.length + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, b.src.length === 2 ? HALF : THIRD) + "</div>"; }).join("") + cap(b) + "</figure>";
       case "grid":
         return '<figure class="b-grid" style="--cols:' + (b.cols || 4) + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 50vw, " + Math.round(100 / (b.cols || 4)) + "vw") + "</div>"; }).join("") + cap(b) + "</figure>";
+      case "pages":
+        // 책 전체 페이지: 작은 썸네일을 한 블록에 모으고, 누르면 크게 본다.
+        return '<figure class="b-pages">' + b.src.map(function (s) {
+          return '<a href="' + largest(s) + '" data-full="' + largest(s) + '">' + media(s, "", false, "(max-width: 600px) 50vw, (max-width: 900px) 25vw, 17vw") + "</a>";
+        }).join("") + cap(b) + "</figure>";
       case "yt":
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
       case "process":
@@ -211,9 +216,9 @@
     // 예전 NIMBUS 주소는 Garage Project 3의 Object 섹션으로 보낸다.
     if (id === "nimbus") { id = "garage3"; facet = facet || "object"; }
     // 예전 SDF 한 묶음 주소: 1조 분야는 공백[ ]수명 항목으로 보낸다.
-    if (id === "sdf2026" && /^(team1|book|object|research)$/.test(facet || "")) { id = "gongbaek"; facet = { team1: "branding", book: "book", object: "product", research: "process" }[facet]; }
-    if (id === "sdf2026" && facet) facet = { brand: "identity", overview: "identity", print: "postcards", instagram: "process" }[facet] || facet;
-    if (id === "gongbaek" && facet === "research") facet = "process";
+    // 예전 SDF 섹션 주소(facet)는 이제 한 페이지라 작품 주소로만 보낸다. 1조 관련은 공백[ ]수명으로.
+    if (id === "sdf2026" && /^(team1|book|object|research)$/.test(facet || "")) id = "gongbaek";
+    if (id === "sdf2026" || id === "gongbaek") facet = null;
     var w = ALL.filter(function (x) { return x.id === id && !x.card; })[0] || WORKS[0];
     var PAGES = (w.ongoing ? ONGOING : w.school ? SCHOOL : WORKS).filter(function (x) { return !x.card; });
     var i = PAGES.indexOf(w);
