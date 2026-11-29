@@ -90,6 +90,8 @@
 
     // Ongoing: 진행 중인 작업. 완성작과 섞지 않는다.
     var ongoing = document.getElementById("ongoing-grid");
+    // 진행 중인 작업이 없으면 Ongoing 칸을 통째로 숨긴다.
+    if (ongoing && !ONGOING.length) ongoing.closest("section").hidden = true;
     if (ongoing) ongoing.innerHTML = ONGOING.map(function (w) {
       return '<a class="card card--ongoing" href="work.html?id=' + w.id + '">' +
         '<span class="card__no">' + num(w) + '<span class="badge">' + esc(w.status) + "</span></span>" +
@@ -209,9 +211,9 @@
     // 예전 NIMBUS 주소는 Garage Project 3의 Object 섹션으로 보낸다.
     if (id === "nimbus") { id = "garage3"; facet = facet || "object"; }
     // 예전 SDF 한 묶음 주소: 1조 분야는 공백[ ]수명 항목으로 보낸다.
-    if (id === "sdf2026" && /^(team1|book|process)$/.test(facet || "")) { id = "gongbaek"; facet = "branding"; }
-    if (id === "sdf2026" && /^(object|research)$/.test(facet || "")) { id = "gongbaek"; facet = "product"; }
-    if (id === "sdf2026" && facet === "overview") facet = "brand";
+    if (id === "sdf2026" && /^(team1|process)$/.test(facet || "")) { id = "gongbaek"; facet = "branding"; }
+    if (id === "sdf2026" && /^(book|object|research)$/.test(facet || "")) { id = "gongbaek"; facet = facet === "object" ? "product" : facet; }
+    if (id === "sdf2026" && facet === "brand") facet = "identity";
     var w = ALL.filter(function (x) { return x.id === id && !x.card; })[0] || WORKS[0];
     var PAGES = (w.ongoing ? ONGOING : w.school ? SCHOOL : WORKS).filter(function (x) { return !x.card; });
     var i = PAGES.indexOf(w);
