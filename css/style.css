@@ -207,7 +207,7 @@ h1, h2, h3, p { margin: 0; }
 .b-strip { position: relative; padding: 24px 0 8px; }
 .b-strip__track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x proximity; padding: 12px 4px 20px; scrollbar-width: thin; }
 .b-strip__item { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; cursor: zoom-in; color: var(--mute); font-size: 12px; letter-spacing: .04em; }
-.b-strip__item img { height: 280px; width: auto; max-width: none; display: block; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .07); }
+.b-strip__item img { height: 220px; width: auto; max-width: none; display: block; background: #fff; box-shadow: 0 2px 14px rgba(0, 0, 0, .07); }
 .b-strip__nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
 .b-strip__nav button, .b-viewer__nav { border: 1px solid rgba(0, 0, 0, .15); background: none; border-radius: 999px; width: 40px; height: 40px; font: inherit; cursor: pointer; color: inherit; }
 .b-strip figcaption, .b-viewer figcaption { color: var(--mute); margin-top: 4px; }
