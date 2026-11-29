@@ -44,18 +44,14 @@
     document.body.appendChild(box);
     box.querySelector("button").focus();
   }
-  // 책 띠(A): 화살표로 한 화면씩 넘긴다.
-  document.addEventListener("click", function (e) {
-    var bt = e.target.closest && e.target.closest(".b-strip__nav button");
-    if (!bt) return;
-    var tr = bt.closest(".b-strip").querySelector(".b-strip__track");
-    tr.scrollBy({ left: +bt.getAttribute("data-dir") * tr.clientWidth * 0.8, behavior: "smooth" });
-  });
-  // 책 뷰어(B): 이전/다음, 아래 썸네일로 바로 가기.
+  // 책 뷰어: 이전/다음, 아래 썸네일로 바로 가기.
   function viewerGo(v, i) {
     var th = v.querySelectorAll(".b-viewer__thumbs button"); i = (i + th.length) % th.length;
     v.setAttribute("data-i", i);
-    v.querySelector(".b-viewer__img").src = th[i].getAttribute("data-full");
+    // 두 장을 겹쳐 두고 새 쪽이 위로 서서히 나타나게(트레이싱지를 넘기는 느낌).
+    var imgs = v.querySelectorAll(".b-viewer__img"), on = v.querySelector(".b-viewer__img.is-on"), next = imgs[0] === on ? imgs[1] : imgs[0];
+    next.onload = function () { next.classList.add("is-on"); on.classList.remove("is-on"); };
+    next.src = th[i].getAttribute("data-full");
     v.querySelector(".b-viewer__count").innerHTML = "<span>" + th[i].getAttribute("data-pp") + "</span> · " + (i + 1) + " / " + th.length;
     th.forEach(function (x, j) { if (j === i) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
     th[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
@@ -207,19 +203,16 @@
       case "grid":
         return '<figure class="b-grid" style="--cols:' + (b.cols || 4) + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 50vw, " + Math.round(100 / (b.cols || 4)) + "vw") + "</div>"; }).join("") + cap(b) + "</figure>";
       case "pages": {
-        // 책 펼침면 모두 보기. 기본은 가로 스크롤 띠(A), 주소에 &book=b면 큰 뷰어(B).
+        // 책 펼침면 뷰어: 큰 펼침면 1장 + 이전/다음 + 작은 썸네일 띠. 트레이싱지 쪽은 반투명 합성본이며 따로 표시한다.
         var pp = function (s) { var m = s.match(/s(\d+)-(\d+)/); return m ? "pp. " + (+m[1]) + "–" + (+m[2]) : ""; };
-        if (/[?&]book=b(&|$)/.test(location.search)) {
-          return '<figure class="b-viewer" data-i="0">' +
-            '<div class="b-viewer__stage"><button class="b-viewer__nav" type="button" data-dir="-1" aria-label="Previous">←</button>' +
-            '<img class="b-viewer__img" src="' + largest(b.src[0]) + '" alt="">' +
-            '<button class="b-viewer__nav" type="button" data-dir="1" aria-label="Next">→</button></div>' +
-            '<p class="b-viewer__count"><span>' + pp(b.src[0]) + "</span> · 1 / " + b.src.length + "</p>" +
-            '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + pp(s) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
-        }
-        return '<figure class="b-strip"><div class="b-strip__track">' + b.src.map(function (s) {
-          return '<a class="b-strip__item" href="' + largest(s) + '" data-full="' + largest(s) + '">' + media(s, "", false, "800px") + "<span>" + pp(s) + "</span></a>";
-        }).join("") + '</div><div class="b-strip__nav"><button type="button" data-dir="-1" aria-label="Previous">←</button><button type="button" data-dir="1" aria-label="Next">→</button></div>' + cap(b) + "</figure>";
+        var tr = function (s) { return (b.tracing || []).indexOf(key(s)) >= 0; };
+        var label = function (s) { return pp(s) + (tr(s) ? " · tracing paper" : ""); };
+        return '<figure class="b-viewer" data-i="0">' +
+          '<div class="b-viewer__stage"><button class="b-viewer__nav" type="button" data-dir="-1" aria-label="Previous">←</button>' +
+          '<div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[0]) + '" alt=""><img class="b-viewer__img" alt=""></div>' +
+          '<button class="b-viewer__nav" type="button" data-dir="1" aria-label="Next">→</button></div>' +
+          '<p class="b-viewer__count"><span>' + label(b.src[0]) + "</span> · 1 / " + b.src.length + "</p>" +
+          '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" class="' + (tr(s) ? "is-tracing" : "") + '" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + label(s) + '"' + (i ? "" : ' aria-current="true"') + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
       }
       case "yt":
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';

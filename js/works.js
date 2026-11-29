@@ -99,7 +99,7 @@ window.WORKS = [
           "sdf/bk/s82-83.png",
           "sdf/bk/s84-85.png",
           "sdf/bk/s86-87.png"
-        ], cap: "All spreads — click to enlarge" }
+        ], tracing: ["sdf/bk/s12-13", "sdf/bk/s14-15", "sdf/bk/s20-21", "sdf/bk/s22-23", "sdf/bk/s24-25", "sdf/bk/s26-27", "sdf/bk/s28-29", "sdf/bk/s30-31", "sdf/bk/s34-35", "sdf/bk/s36-37", "sdf/bk/s44-45", "sdf/bk/s46-47", "sdf/bk/s58-59", "sdf/bk/s60-61"], cap: "All 43 spreads — tracing-paper pages shown translucent (dotted mark)" }
     ]
   },
   {
