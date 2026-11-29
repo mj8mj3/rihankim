@@ -187,6 +187,9 @@
         return '<figure class="b-pages">' + b.src.map(function (s) {
           return '<a href="' + largest(s) + '" data-full="' + largest(s) + '">' + media(s, "", false, "(max-width: 600px) 50vw, (max-width: 900px) 25vw, 17vw") + "</a>";
         }).join("") + cap(b) + "</figure>";
+      case "phones":
+        // 폰 화면 캡처: 실제 폰 크기 정도로 작게, 가운데에 나란히.
+        return '<figure class="b-phones">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 30vw, 340px") + "</div>"; }).join("") + cap(b) + "</figure>";
       case "yt":
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
       case "process":

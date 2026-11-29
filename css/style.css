@@ -190,6 +190,10 @@ h1, h2, h3, p { margin: 0; }
 .b-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .b-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .b-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
+.b-phones { display: flex; flex-wrap: wrap; justify-content: center; gap: 48px; }
+.b-phones > div { flex: 0 1 340px; border: 1px solid rgba(0, 0, 0, .08); border-radius: 18px; overflow: hidden; background: #fff; }
+.b-phones img { display: block; width: 100%; height: auto; }
+.b-phones figcaption { flex-basis: 100%; color: var(--mute); margin-top: 4px; }
 .b-pages { display: grid; gap: 10px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .b-pages a { display: block; background: #fff; cursor: zoom-in; }
 .b-pages img { display: block; width: 100%; height: auto; }
@@ -281,6 +285,8 @@ h1, h2, h3, p { margin: 0; }
   .b-row--2 { grid-template-columns: 1fr; }
   .b-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .b-pages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .b-phones { gap: 10px; }
+  .b-phones > div { flex-basis: calc((100% - 20px) / 3); border-radius: 10px; }
   .b-process ol { grid-template-columns: 1fr; }
   .facts { grid-template-columns: 8.4em 1fr; gap: 6px 8px; }
   .pager { grid-template-columns: 1fr 1fr; }

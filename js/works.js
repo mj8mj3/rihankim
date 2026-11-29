@@ -26,7 +26,7 @@ window.WORKS = [
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
       { t: "full", src: "sdf/web3_pc_main.png", max: 1280 },
       { t: "full", src: "sdf/web3_pc_team1.png", max: 1280 },
-      { t: "trio", src: ["sdf/web3_m_main.png", "sdf/web3_m_team1.png", "sdf/web3_m_team3.png"], cap: "2ndlab.kr — design & development" },
+      { t: "phones", src: ["sdf/web3_m_main.png", "sdf/web3_m_team1.png", "sdf/web3_m_team3.png"], cap: "2ndlab.kr — design & development" },
       { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗" }
     ]
   },
