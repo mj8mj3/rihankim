@@ -190,6 +190,9 @@
       case "phones":
         // 폰 화면 캡처: 실제 폰 크기 정도로 작게, 가운데에 나란히.
         return '<figure class="b-phones">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 600px) 30vw, 340px") + "</div>"; }).join("") + cap(b) + "</figure>";
+      case "mosaic":
+        // 큰 사진 1장 + 작은 사진 2장 비대칭 배치. rev면 큰 사진이 오른쪽.
+        return '<figure class="b-mosaic' + (b.rev ? " b-mosaic--rev" : "") + '">' + b.src.map(function (s, i) { return '<div class="b-mosaic__' + (i ? "s" : "l") + '">' + media(s, "", false, i ? "(max-width: 600px) 100vw, 33vw" : "(max-width: 600px) 100vw, 66vw") + "</div>"; }).join("") + cap(b) + "</figure>";
       case "yt":
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
       case "process":

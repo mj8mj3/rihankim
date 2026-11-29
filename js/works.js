@@ -51,6 +51,9 @@ window.WORKS = [
       { t: "grid", cols: 3, src: ["sdf/lab_pc_t1.png"], cap: "Postcard, 100 × 152 mm" },
       { t: "yt", id: "6r6o7QaCbZw" },
       { t: "yt", id: "WX-O4_-msHo" },
+      { t: "mosaic", src: ["sdf/field/DSC00863.jpg", "sdf/field/DSC09989.jpg", "sdf/field/DSC00924.jpg"] },
+      { t: "trio", src: ["sdf/field/DSC09961.jpg", "sdf/field/DSC00014.jpg", "sdf/field/DSC02647.jpg"] },
+      { t: "mosaic", rev: true, src: ["sdf/field/DSC00024.jpg", "sdf/field/DSC01047.jpg", "sdf/field/IMG_7316.jpg"], cap: "Field research — 목포, 2026" },
       { t: "full", src: "sdf/bk/cover.png", max: 960, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
       { t: "pages", src: [
           "sdf/bk/s02-03.png",
