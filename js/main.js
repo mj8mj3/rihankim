@@ -54,6 +54,25 @@
     document.body.appendChild(box);
     box.querySelector("button").focus();
   }
+  // 책 뷰어: 이전/다음, 아래 썸네일로 바로 가기.
+  function viewerGo(v, i) {
+    var th = v.querySelectorAll(".b-viewer__thumbs button"); i = (i + th.length) % th.length;
+    v.setAttribute("data-i", i);
+    // 두 장을 겹쳐 두고 새 쪽이 위로 서서히 나타나게(트레이싱지를 넘기는 느낌).
+    var imgs = v.querySelectorAll(".b-viewer__img"), on = v.querySelector(".b-viewer__img.is-on"), next = imgs[0] === on ? imgs[1] : imgs[0];
+    next.onload = function () { next.classList.add("is-on"); on.classList.remove("is-on"); };
+    next.src = th[i].getAttribute("data-full");
+    v.querySelector(".b-viewer__count").innerHTML = "<span>" + th[i].getAttribute("data-pp") + "</span> · " + (i + 1) + " / " + th.length;
+    th.forEach(function (x, j) { if (j === i) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); });
+    th[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }
+  document.addEventListener("click", function (e) {
+    var v = e.target.closest && e.target.closest(".b-viewer");
+    if (!v) return;
+    var nav = e.target.closest(".b-viewer__nav"), th = e.target.closest(".b-viewer__thumbs button");
+    if (nav) viewerGo(v, +v.getAttribute("data-i") + +nav.getAttribute("data-dir"));
+    else if (th) { e.preventDefault(); e.stopPropagation(); viewerGo(v, +th.getAttribute("data-i")); }
+  }, true);
   document.addEventListener("click", function (e) {
     var t = e.target.closest && e.target.closest("[data-full]");
     if (t) { e.preventDefault(); lightbox(t.getAttribute("data-full"), t); }
@@ -144,6 +163,8 @@
 
     // Ongoing
     var ongoing = document.getElementById("ongoing-grid");
+    // 진행 중인 작업이 없으면 Ongoing 칸을 통째로 숨긴다.
+    if (!ONGOING.length) { var osec = ongoing.closest("section"); if (osec) osec.hidden = true; document.querySelectorAll('a[href="./#ongoing"]').forEach(function (a) { a.remove(); }); }
     document.getElementById("ongoing-count").textContent = "(" + pad(ONGOING.length) + ")";
     ongoing.innerHTML = ONGOING.map(function (w) {
       return '<a class="ongo__item" href="work.html?id=' + w.id + '">' +
@@ -213,17 +234,40 @@
           (b.url ? '<p><a class="more" href="' + b.url + '" target="_blank" rel="noopener">Full version on Instagram ↗</a></p>' : "") + "</div>" +
           '<figure class="b-reel__video"><video src="' + MEDIA + b.src + '" poster="' + MEDIA + key(b.src) + '-poster.webp" controls muted playsinline preload="metadata"></video></figure></section>';
       case "link":
+        if (b.center) return '<p class="b-link--center"><a class="more" href="' + b.url + '" target="_blank" rel="noopener">' + esc(b.label) + "</a></p>";
         return '<section class="b-text"><p class="b-text__body"><a class="more" href="' + b.url + '" target="_blank" rel="noopener">' + esc(b.label) + "</a></p></section>";
       case "list":
         return '<section class="b-text"><ul class="b-list" lang="ko">' + b.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></section>";
       case "full":
-        return '<figure class="b-full' + (b.narrow ? " b-full--narrow" : "") + '">' + media(b.src, "", false, b.narrow ? "(max-width: 1100px) 100vw, 66vw" : "100vw") + cap(b) + "</figure>";
+        // max: 원본이 작은 사진은 그 폭(px) 이상으로 늘리지 않는다.
+        return '<figure class="b-full' + (b.narrow ? " b-full--narrow" : "") + (b.max ? " b-full--max" : "") + '"' + (b.max ? ' style="max-width:' + b.max + 'px"' : "") + ">" + media(b.src, "", false, b.max ? "(max-width: " + b.max + "px) 100vw, " + b.max + "px" : b.narrow ? "(max-width: 1100px) 100vw, 66vw" : "100vw") + cap(b) + "</figure>";
       case "pair":
       case "trio":
         return '<figure class="b-row b-row--' + b.src.length + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, b.src.length === 2 ? HALF : THIRD) + "</div>"; }).join("") + cap(b) + "</figure>";
       case "grid":
         return '<figure class="b-grid" style="--cols:' + (b.cols || 4) + '">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 720px) 50vw, " + Math.round(100 / (b.cols || 4)) + "vw") + "</div>"; }).join("") + cap(b) + "</figure>";
+      case "phones":
+        // 폰 화면 캡처: 실제 폰 크기 정도로, 가운데에 나란히.
+        return '<figure class="b-phones"><div class="b-phones__set">' + b.src.map(function (s) { return "<div>" + media(s, "", false, "(max-width: 720px) 30vw, 400px") + "</div>"; }).join("") + "</div>" + cap(b) + "</figure>";
+      case "mosaic":
+        // 큰 사진 1장 + 작은 사진 2장 비대칭 배치. rev면 큰 사진이 오른쪽.
+        return '<figure class="b-mosaic' + (b.rev ? " b-mosaic--rev" : "") + '">' + b.src.map(function (s, i) { return '<div class="b-mosaic__' + (i ? "s" : "l") + '">' + media(s, "", false, i ? "(max-width: 720px) 100vw, 33vw" : "(max-width: 720px) 100vw, 66vw") + "</div>"; }).join("") + cap(b) + "</figure>";
+      case "pages": {
+        // 책 펼침면 뷰어: 큰 펼침면 1장 + 이전/다음 + 작은 썸네일 띠. 트레이싱지 쪽은 반투명 합성본이며 따로 표시한다.
+        var pp = function (s) { var m = s.match(/s(\d+)-(\d+)/); return m ? "pp. " + (+m[1]) + "–" + (+m[2]) : ""; };
+        var tr = function (s) { return (b.tracing || []).indexOf(key(s)) >= 0; };
+        var label = function (s) { return pp(s) + (tr(s) ? " · tracing paper" : ""); };
+        var i0 = Math.max(0, b.src.indexOf(b.start)); // 처음 보여 줄 펼침면
+        return '<figure class="b-viewer" data-i="' + i0 + '">' +
+          '<div class="b-viewer__stage"><div class="b-viewer__frame"><img class="b-viewer__img is-on" src="' + largest(b.src[i0]) + '" alt=""><img class="b-viewer__img" alt="">' +
+          '<button class="b-viewer__nav b-viewer__nav--prev" type="button" data-dir="-1" aria-label="Previous">←</button>' +
+          '<button class="b-viewer__nav b-viewer__nav--next" type="button" data-dir="1" aria-label="Next">→</button></div></div>' +
+          '<p class="b-viewer__count"><span>' + label(b.src[i0]) + "</span> · " + (i0 + 1) + " / " + b.src.length + "</p>" +
+          '<div class="b-viewer__thumbs">' + b.src.map(function (s, i) { return '<button type="button" class="' + (tr(s) ? "is-tracing" : "") + '" data-i="' + i + '" data-full="' + largest(s) + '" data-pp="' + label(s) + '"' + (i === i0 ? ' aria-current="true"' : "") + '><img src="' + MEDIA + key(s) + "-600.webp" + '" alt="" loading="lazy"></button>'; }).join("") + "</div>" + cap(b) + "</figure>";
+      }
       case "yt":
+        // center: 페이지 가운데, ar(가로/세로)과 max(px)로 실제 영상 비율·크기에 맞춘다.
+        if (b.center) return '<figure class="b-yt b-yt--center" style="max-width:' + (b.max || 1200) + 'px"><div class="b-yt__frame" style="aspect-ratio:' + (b.ar || "16 / 9") + '">' + '<iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' + cap(b) + "</figure>";
         return '<figure class="b-yt"><div class="b-yt__frame"><iframe src="https://www.youtube-nocookie.com/embed/' + b.id + '?rel=0" title="Video" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></figure>';
       case "process":
         return '<section class="b-process"><h2 class="label">' + esc(b.h || "Process") + "</h2><ol>" + b.steps.map(function (s, i) {
@@ -254,9 +298,10 @@
     var id = q.get("id"), facet = q.get("facet");
     // 예전 주소 호환
     if (id === "nimbus") { id = "garage3"; facet = facet || "object"; }
-    if (id === "sdf2026" && /^(team1|book|process)$/.test(facet || "")) { id = "gongbaek"; facet = "branding"; }
-    if (id === "sdf2026" && /^(object|research)$/.test(facet || "")) { id = "gongbaek"; facet = "product"; }
-    if (id === "sdf2026" && facet === "overview") facet = "brand";
+    // 예전 SDF 한 묶음 주소: 1조 분야는 공백[ ]수명 항목으로 보낸다.
+    // 예전 SDF 섹션 주소(facet)는 이제 한 페이지라 작품 주소로만 보낸다. 1조 관련은 공백[ ]수명으로.
+    if (id === "sdf2026" && /^(team1|book|object|research)$/.test(facet || "")) id = "gongbaek";
+    if (id === "sdf2026" || id === "gongbaek") facet = null;
     var w = ALL.filter(function (x) { return x.id === id && !x.card; })[0] || WORKS[0];
     var PAGES = group(w).filter(function (x) { return !x.card; });
     var i = PAGES.indexOf(w);
@@ -267,7 +312,7 @@
       var el = document.querySelector(x[0]); if (el) el.setAttribute(x[1], x[2]);
     });
     var groupName = w.ongoing ? "Ongoing" : w.school ? "Small Works" : "Works";
-    var groupHref = w.ongoing ? "index.html#ongoing" : w.school ? "index.html#small" : "index.html#works";
+    var groupHref = w.ongoing ? "./#ongoing" : w.school ? "./#small" : "./#works";
 
     var hero = w.hero.video
       ? '<video src="' + MEDIA + w.hero.video + '" poster="' + single(w.hero.poster) + '" autoplay muted loop playsinline aria-label="' + esc(w.title) + ' — video excerpt"></video>'
@@ -305,6 +350,8 @@
       '<span class="dock__mid">N° ' + num(w) + '<b lang="ko">' + esc(w.title) + '</b></span>' +
       '<a class="dock__next" href="work.html?id=' + next.id + '"><span class="k">Next — </span><span lang="ko">' + esc(next.title) + '</span> →</a></div>';
     root.innerHTML = html;
+    // grid: SDF 두 페이지 표시(12칼럼 정렬 확인용 클래스).
+    root.classList.toggle("work--grid", !!w.grid);
     dock();
     if (location.hash && location.hash !== "#next") { var t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
   }
