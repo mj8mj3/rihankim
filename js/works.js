@@ -16,11 +16,11 @@ window.WORKS = [
     medium: "Booth space, logo, postcards, captions, website",
     role: "Space team — brand identity, postcards & captions, website design & development",
     site: "https://2ndlab.kr",
-    cover: "sdf/lab_cover_booth.png",
-    hero: { img: "sdf/lab_booth.png" },
+    cover: "sdf/lab_cover_white.png",
+    hero: { img: "sdf/lab_hero_white.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
-      { t: "full", src: "sdf/lab_booth_layout.png", narrow: true, cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
+      { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
       { t: "pair", src: ["sdf/lab_logo_white.svg", "sdf/lab_logo_black.svg"] },
       { t: "grid", cols: 5, src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png", "sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
@@ -413,7 +413,6 @@ window.WORKS = [
     credit: "Solo — interviews, concept, development, installation",
     poster: "transparent/poster.jpg",
     cover: "transparent/i01.jpg",
-    thumb: "transparent/card_view.jpg",
     hero: { img: "transparent/screen3.jpg" },
     line: "호수공원을 스쳐간 사람들의 기억이 글자가 되고, 글자는 호수의 수면이 된다.",
     blocks: [
