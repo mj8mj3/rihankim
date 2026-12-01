@@ -164,7 +164,7 @@
     // Ongoing
     var ongoing = document.getElementById("ongoing-grid");
     // 진행 중인 작업이 없으면 Ongoing 칸을 통째로 숨긴다.
-    if (!ONGOING.length) { var osec = ongoing.closest("section"); if (osec) osec.hidden = true; document.querySelectorAll('a[href="./#ongoing"]').forEach(function (a) { a.remove(); }); }
+    if (!ONGOING.length) { var osec = ongoing.closest("section"); if (osec) osec.hidden = true; }
     document.getElementById("ongoing-count").textContent = "(" + pad(ONGOING.length) + ")";
     ongoing.innerHTML = ONGOING.map(function (w) {
       return '<a class="ongo__item" href="work.html?id=' + w.id + '">' +
@@ -456,6 +456,8 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // 진행 중인 작업이 없으면 모든 페이지에서 Ongoing 링크를 뺀다.
+    if (!ONGOING.length) document.querySelectorAll('a[href="./#ongoing"]').forEach(function (a) { a.remove(); });
     renderIndex(); renderWork(); renderPress(); renderMail(); clock(); calmVideos(); smartVideos(); reveal();
     var here = document.body.getAttribute("data-page");
     document.querySelectorAll(".nav a").forEach(function (a) { if (a.getAttribute("data-page") === here) a.setAttribute("aria-current", "page"); });

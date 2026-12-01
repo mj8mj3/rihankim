@@ -526,3 +526,5 @@ figure.b-yt--center { display: block; margin-left: auto; margin-right: auto; wid
   .b-mosaic__l, .b-mosaic--rev .b-mosaic__l { grid-column: 1 / -1; grid-row: auto; }
   .b-mosaic__s, .b-mosaic--rev .b-mosaic__s { grid-column: auto; }
 }
+/* SDF 두 페이지(grid): 엽서·캡션·책은 자르지 않고 원래 비율 그대로 */
+.work--grid .b-grid img, .work--grid .b-grid video { aspect-ratio: auto; height: auto; object-fit: contain; }
