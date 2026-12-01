@@ -528,3 +528,4 @@ figure.b-yt--center { display: block; margin-left: auto; margin-right: auto; wid
 }
 /* SDF 두 페이지(grid): 엽서·캡션·책은 자르지 않고 원래 비율 그대로 */
 .work--grid .b-grid img, .work--grid .b-grid video { aspect-ratio: auto; height: auto; object-fit: contain; }
+@media (max-width: 720px) { .work--grid .b-row--2 { grid-template-columns: 1fr; } }
