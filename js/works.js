@@ -17,10 +17,10 @@ window.WORKS = [
     role: "Space team — brand identity, postcards & captions, website design & development",
     site: "https://2ndlab.kr",
     cover: "sdf/lab_cover_booth.png",
-    hero: { img: "sdf/lab_hero_pc.png" },
+    hero: { img: "sdf/lab_booth.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
-      { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
+      { t: "full", src: "sdf/lab_booth_layout.png", narrow: true, cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
       { t: "pair", src: ["sdf/lab_logo_white.svg", "sdf/lab_logo_black.svg"] },
       { t: "grid", cols: 5, src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png", "sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
@@ -413,6 +413,7 @@ window.WORKS = [
     credit: "Solo — interviews, concept, development, installation",
     poster: "transparent/poster.jpg",
     cover: "transparent/i01.jpg",
+    thumb: "transparent/card_view.jpg",
     hero: { img: "transparent/screen3.jpg" },
     line: "호수공원을 스쳐간 사람들의 기억이 글자가 되고, 글자는 호수의 수면이 된다.",
     blocks: [
@@ -444,6 +445,7 @@ window.WORKS = [
     period: "2026.06",
     medium: "Service ideation prototype, GUI design",
     cover: "algomi/01.jpg",
+    thumb: "algomi/card.png",
     hero: { img: "algomi/01.jpg" },
     line: "쌓여 온 디지털 데이터를 하나의 캐릭터로 시각화해, 자신의 디지털 자아를 마주하게 하는 서비스.",
     blocks: [
@@ -465,7 +467,8 @@ window.WORKS = [
     period: "2026.06",
     medium: "흑지, 화이트 마카, 실크원단",
     size: "297 × 420 mm",
-    cover: "mi/cover.jpg"
+    cover: "mi/cover.jpg",
+    thumb: "mi/card.jpg"
   },
   {
     id: "bodoni",
@@ -478,6 +481,7 @@ window.WORKS = [
     medium: "Poster, Adobe Illustrator",
     size: "A2",
     cover: "bodoni/b1.jpg",
+    thumb: "bodoni/card.jpg",
     hero: { img: "bodoni/b1.jpg", tall: true },
     blocks: []
   },
@@ -491,6 +495,7 @@ window.WORKS = [
     medium: "Interactive object — Arduino, Processing, 12 touch sensors (TTP-233B), potentiometer",
     credit: "Solo — concept, circuit, code, object",
     cover: "lake/l2.jpg",
+    thumb: "lake/card.jpg",
     hero: { img: "lake/l1.jpg", tall: true },
     line: "언제 어디서든 손끝으로 만질 수 있는 호수의 풍경.",
     blocks: [

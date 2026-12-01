@@ -85,7 +85,7 @@
     // 카드: 상세 페이지가 없는 작업(card: true)은 링크 없이 작은 이미지와 메타만.
     grid.innerHTML = WORKS.map(function (w) {
       var inner = '<span class="card__no">' + num(w) + '<span class="card__tag">' + esc(w.tag) + "</span></span>" +
-        '<figure class="card__img">' + media(w.cover, "", false, CARD) + "</figure>" +
+        '<figure class="card__img">' + media(w.thumb || w.cover, "", false, CARD) + "</figure>" +
         '<span class="card__title" lang="ko">' + esc(w.title) + (w.titleEn ? " <em>" + esc(w.titleEn) + "</em>" : "") + "</span>" +
         '<span class="card__meta">' + esc(w.period || w.year || "") + "</span>" +
         (w.card ? '<span class="card__medium" lang="ko">' + esc([w.medium, w.size].filter(Boolean).join(" · ")) + "</span>" : "");
@@ -114,17 +114,17 @@
     if (ongoing) ongoing.innerHTML = ONGOING.map(function (w) {
       return '<a class="card card--ongoing" href="work.html?id=' + w.id + '">' +
         '<span class="card__no">' + num(w) + '<span class="badge">' + esc(w.status) + "</span></span>" +
-        '<figure class="card__img">' + media(w.cover, "", false, CARD) + "</figure>" +
+        '<figure class="card__img">' + media(w.thumb || w.cover, "", false, CARD) + "</figure>" +
         '<span class="card__title" lang="ko">' + esc(w.title) + "</span>" +
         '<span class="card__meta">' + esc(w.period) + " — " + esc(w.exhibition) + "</span></a>";
     }).join("");
 
-    // Small Works — Projects: 상세가 있으면 상세로, 없으면(card) 이미지를 새 탭으로.
+    // thumb: 목록 칸을 꽉 채우는 카드용 크롭(없으면 cover). Small Works — Projects: 상세가 있으면 상세로, 없으면(card) 이미지를 새 탭으로.
     var projects = SCHOOL.map(function (w) {
       var href = w.card ? largest(w.cover) : "work.html?id=" + w.id;
       return '<a class="small__item small__item--project" href="' + href + '"' + (w.card ? ' target="_blank" rel="noopener"' : "") + ">" +
         '<span class="card__no">' + num(w) + "</span>" +
-        '<figure class="small__img small__img--project">' + media(w.cover, "", false, "240px") + "</figure>" +
+        '<figure class="small__img small__img--project">' + media(w.thumb || w.cover, "", false, "240px") + "</figure>" +
         '<span class="card__title" lang="ko">' + esc(w.title) + "</span>" +
         '<span class="card__meta">' + esc(w.year || "") + "</span>" +
         '<span class="card__medium" lang="ko">' + esc(w.medium || "") + "</span></a>";

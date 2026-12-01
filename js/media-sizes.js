@@ -298,4 +298,9 @@ window.MEDIA_SIZES = {"gwannyeom/s1":{"w":[960,1920,2304],"size":[2304,2880]},
 "sdf/t1_film_fence":{"w":[1200,1448],"size":[1448,1086]},
 "sdf/t1_film_seat":{"w":[1200,1448],"size":[1448,1086]},
 "sdf/t1_basket_scene":{"w":[1153,1300],"size":[1300,1690]},
-"sdf/lab_cover_booth":{"w":[614],"size":[614,768]}};
+"sdf/lab_cover_booth":{"w":[614],"size":[614,768]},
+"transparent/card_view":{"w":[600,960],"size":[960,1200]},
+"algomi/card":{"w":[960],"size":[960,1200]},
+"mi/card":{"w":[576],"size":[576,720]},
+"bodoni/card":{"w":[852],"size":[852,1065]},
+"lake/card":{"w":[496],"size":[496,620]}};
