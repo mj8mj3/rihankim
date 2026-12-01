@@ -11,7 +11,7 @@
   --gutter: clamp(16px, 2vw, 28px);
   --margin: clamp(16px, 3vw, 44px);
   --sans: "Pretendard Variable", Pretendard, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Pretendard Variable", Pretendard, monospace;
   --header: 52px;
 }
 
@@ -529,3 +529,25 @@ figure.b-yt--center { display: block; margin-left: auto; margin-right: auto; wid
 /* SDF 두 페이지(grid): 엽서·캡션·책은 자르지 않고 원래 비율 그대로 */
 .work--grid .b-grid img, .work--grid .b-grid video { aspect-ratio: auto; height: auto; object-fit: contain; }
 @media (max-width: 720px) { .work--grid .b-row--2 { grid-template-columns: 1fr; } }
+
+/* ---- 12/01 홈 첫 화면 정리: 이름 + 대표 영상 + 한 줄 소개만, 글자 크기 3단계(이름·소개·작은 메타) ---- */
+.site-header .nav { grid-column: 4 / 13; }
+.intro { min-height: auto; padding-top: clamp(32px, 4vw, 64px); padding-bottom: clamp(80px, 10vw, 160px); align-content: start; row-gap: clamp(28px, 3vw, 44px); align-items: end; }
+.intro__name { grid-column: 1 / 9; display: block; font-size: clamp(64px, 11.5vw, 190px); }
+.intro__side { grid-column: 9 / 13; padding-bottom: 0.4em; }
+.intro__meta { margin: 0 0 14px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink-2); }
+.intro__lead { margin: 0; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; font-weight: 500; letter-spacing: -0.02em; word-break: keep-all; max-width: 18em; }
+.feature { grid-column: 1 / 13; align-self: start; }
+.feature__media { aspect-ratio: auto; height: clamp(260px, calc(100svh - 52px - 11.5vw - 140px), 760px); }
+.feature__cap { display: flex; justify-content: space-between; gap: 16px; margin: 12px 0 0; padding: 0; border: 0; font-family: var(--sans); font-size: 13px; color: var(--ink-2); }
+.feature__cap span:first-child { color: var(--ink); font-weight: 500; }
+.feature:hover .feature__cap span:first-child { color: var(--accent); }
+@media (max-width: 1024px) { .intro__name { grid-column: 1 / 13; } .intro__side { grid-column: 1 / 13; } }
+@media (max-width: 720px) {
+  .intro { padding-top: 28px; padding-bottom: 64px; row-gap: 22px; }
+  .intro__name { font-size: 22vw; }
+  .feature { order: 0; }
+  .feature__media { height: auto; aspect-ratio: 16 / 10; }
+  .feature__cap { flex-direction: column; gap: 2px; }
+  .intro__lead { font-size: 19px; }
+}
