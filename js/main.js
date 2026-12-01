@@ -372,7 +372,7 @@
     upd();
   }
 
-  // 자동 재생 영상: 화면 안에 있을 때만 재생, 홈 대표 영상에는 Pause 버튼
+  // 자동 재생 영상: 화면 안에 있을 때만 재생
   function smartVideos() {
     var vids = [].slice.call(document.querySelectorAll("video[autoplay]"));
     if (REDUCE || !vids.length) return;
@@ -386,19 +386,6 @@
         });
       }, { threshold: 0.15 });
       vids.forEach(function (v) { io.observe(v); });
-    }
-    var fv = document.querySelector(".feature__media video");
-    if (fv) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "vtoggle"; b.textContent = "Pause"; b.setAttribute("aria-label", "Pause video");
-      b.addEventListener("click", function (e) {
-        e.preventDefault(); e.stopPropagation();
-        var on = fv.dataset.auto === "1";
-        fv.dataset.auto = on ? "0" : "1";
-        if (on) fv.pause(); else fv.play();
-        b.textContent = on ? "Play" : "Pause"; b.setAttribute("aria-label", (on ? "Play" : "Pause") + " video");
-      });
-      fv.parentNode.appendChild(b);
     }
   }
 
