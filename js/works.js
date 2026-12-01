@@ -20,11 +20,11 @@ window.WORKS = [
     hero: { img: "sdf/lab_hero_F5F4F1.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
-      { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout43.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
+      { t: "pair", src: ["sdf/lab_booth_orig.png", "sdf/lab_booth_layout43.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
       { t: "pair", src: ["sdf/lab_logo_white.svg", "sdf/lab_logo_black.svg"] },
       { t: "grid", cols: 5, src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png", "sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
-      { t: "pair", src: ["sdf/web3_pc_main169.png", "sdf/web3_pc_team1.png"] },
+      { t: "pair", src: ["sdf/web3_pc_main_orig.png", "sdf/web3_pc_team1.png"] },
       { t: "phones", src: ["sdf/web3_m_main.png", "sdf/web3_m_team1.png", "sdf/web3_m_team3.png"], cap: "2ndlab.kr — design & development" },
       { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗", center: true }
     ]
@@ -53,7 +53,7 @@ window.WORKS = [
       { t: "mosaic", src: ["sdf/field/DSC00863.jpg", "sdf/field/DSC09989.jpg", "sdf/field/DSC00924.jpg"] },
       { t: "trio", src: ["sdf/field/DSC09961.jpg", "sdf/field/DSC00014.jpg", "sdf/field/DSC02647.jpg"] },
       { t: "mosaic", rev: true, src: ["sdf/field/DSC00024.jpg", "sdf/field/DSC01047.jpg", "sdf/field/IMG_7316.jpg"], cap: "Field research — 목포, 2026" },
-      { t: "full", src: "sdf/bk/cover_mock.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
+      { t: "full", src: "sdf/bk/cover_mock_orig.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
       { t: "pages", start: "sdf/bk/s06-07.png", src: [
           "sdf/bk/s02-03.png",
           "sdf/bk/s04-05.png",
