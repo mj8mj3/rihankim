@@ -20,11 +20,11 @@ window.WORKS = [
     hero: { img: "sdf/lab_hero_line.png" },
     line: "다섯 팀이 폐기물을 다시 들여다본 실험실, 2nd LAB. 한 부스를 함께 쓴 다섯 팀을 하나의 로고와 엽서, 캡션, 웹사이트로 묶었다.",
     blocks: [
-      { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
+      { t: "pair", src: ["sdf/lab_booth.png", "sdf/lab_booth_layout43.png"], cap: "Booth — COEX Hall A, E-09 / final layout, 3 × 6 m" },
       { t: "pair", src: ["sdf/lab_logo_white.svg", "sdf/lab_logo_black.svg"] },
       { t: "grid", cols: 5, src: ["sdf/lab_pc_t1.png", "sdf/lab_pc_t2.png", "sdf/lab_pc_t3.png", "sdf/lab_pc_t4.png", "sdf/lab_pc_t5.png"], cap: "Postcards, 100 × 152 mm — Team 1–5" },
       { t: "grid", cols: 5, src: ["sdf/lab_cap_t1.png", "sdf/lab_cap_t2.png", "sdf/lab_cap_t3.png", "sdf/lab_cap_t4.png", "sdf/lab_cap_t5.png"], cap: "Object captions — Team 1–5" },
-      { t: "pair", src: ["sdf/web3_pc_main.png", "sdf/web3_pc_team1.png"] },
+      { t: "pair", src: ["sdf/web3_pc_main169.png", "sdf/web3_pc_team1.png"] },
       { t: "phones", src: ["sdf/web3_m_main.png", "sdf/web3_m_team1.png", "sdf/web3_m_team3.png"], cap: "2ndlab.kr — design & development" },
       { t: "link", url: "https://2ndlab.kr", label: "Visit site — 2ndlab.kr ↗", center: true }
     ]
@@ -45,7 +45,7 @@ window.WORKS = [
     hero: { img: "sdf/t1_film_seat.jpg" },
     line: "목포의 폐어망 세 겹을 열로 압착해 만든 바스켓. 바다에서 잡던 소재가 일상에서 담는 사물이 된다.",
     blocks: [
-      { t: "pair", src: ["sdf/t1_basket_scene.png", "sdf/lab_pc_t1.png"], cap: "Basket 001 · 002 / postcard, 100 × 152 mm" },
+      { t: "pair", src: ["sdf/t1_basket_pair.png", "sdf/lab_pc_t1.png"], cap: "Basket 001 · 002 / postcard, 100 × 152 mm" },
       { t: "pair", src: ["sdf/t1_film_hold.jpg", "sdf/t1_film_fence.jpg"] },
       { t: "pair", src: ["sdf/t1_logo_white.png", "sdf/t1_logo_blue.png"] },
       { t: "yt", id: "6r6o7QaCbZw", center: true, ar: "4 / 3", max: 960, cap: "Brand film" },
