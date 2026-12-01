@@ -302,8 +302,8 @@ window.MEDIA_SIZES = {"gwannyeom/s1":{"w":[960,1920,2304],"size":[2304,2880]},
 "mi/card":{"w":[576],"size":[576,720]},
 "bodoni/card":{"w":[852],"size":[852,1065]},
 "lake/card":{"w":[496],"size":[496,620]},
-"sdf/lab_cover_line":{"w":[1200,1600],"size":[1600,2000]},
-"sdf/lab_hero_line":{"w":[1200,2400],"size":[2400,1600]},
 "sdf/web3_pc_main169":{"w":[1200,1920],"size":[1920,1080]},
 "sdf/lab_booth_layout43":{"w":[1200,2000],"size":[2000,1500]},
-"sdf/t1_basket_pair":{"w":[986,1112],"size":[1112,1690]}};
+"sdf/t1_basket_pair":{"w":[986,1112],"size":[1112,1690]},
+"sdf/lab_cover_F5F4F1":{"w":[1200,1600],"size":[1600,2000]},
+"sdf/lab_hero_F5F4F1":{"w":[1200,2400],"size":[2400,1600]}};
