@@ -221,6 +221,7 @@ window.MEDIA_SIZES = {"sdf/lab_hero_pc":{"w":[1200,2400],"size":[2400,1600]},
 "about/profile":{"w":[982,1966,2358],"size":[2358,2880]},
 "xmf/hero":{"w":[1200,2400,2880],"size":[2880,1274]},
 "xmf/poster":{"w":[430],"size":[430,602]},
+"xmf/thumb":{"w":[540,1080],"size":[1080,1350]},
 
 
 

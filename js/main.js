@@ -36,6 +36,8 @@
   }
   var HALF = "(max-width: 720px) 100vw, 50vw", THIRD = "(max-width: 720px) 50vw, 33vw";
   function ko(text, tag) { return "<" + (tag || "p") + ' lang="ko">' + esc(text) + "</" + (tag || "p") + ">"; }
+  // 세로 몽타주처럼 잘리면 안 되는 대표 이미지는 칸 비율은 그대로 두고 전체를 보여 준다.
+  function fit(w) { return w.coverFit === "contain" ? "fit-contain" : ""; }
   function place(w) { return w.exhibition || w.place || w.credit || ""; }
 
   // 포스터 크게 보기. 배경·이미지 클릭이나 Esc로 닫고, 닫으면 원래 버튼으로 포커스를 돌린다.
@@ -100,7 +102,7 @@
 
     // 표: N° · 제목 · 분야 · 장소/전시 · 연도
     list.innerHTML = WORKS.map(function (w) {
-      var inner = '<span class="row__thumb">' + media(w.cover, "", false, "25vw") + "</span>" +
+      var inner = '<span class="row__thumb">' + media(w.cover, fit(w), false, "25vw") + "</span>" +
         '<span class="row__no no">' + num(w) + "</span>" +
         '<span class="row__title" lang="ko">' + esc(w.title) + (w.titleEn ? " <em lang=\"en\">" + esc(w.titleEn) + "</em>" : "") + "</span>" +
         '<span class="row__disc mono">' + esc(w.tag) + "</span>" +
@@ -113,7 +115,7 @@
     // 그리드: 같은 작품을 큰 이미지로
     var grid = document.getElementById("index-grid");
     grid.innerHTML = WORKS.map(function (w) {
-      var inner = '<figure class="tile__img">' + media(w.cover, "", false, "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 66vw") + "</figure>" +
+      var inner = '<figure class="tile__img">' + media(w.cover, fit(w), false, "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 66vw") + "</figure>" +
         '<span class="tile__meta"><span class="no">' + num(w) + '</span><strong lang="ko">' + esc(w.title) + '</strong><span class="label">' + esc(w.year || "") + "</span>" +
         '<span class="sub mono">' + esc(w.tag) + "</span></span>";
       return w.card ? '<div class="tile" data-tag="' + esc(w.tag) + '">' + inner + "</div>"
@@ -340,7 +342,7 @@
     var prev = PAGES[(i + PAGES.length - 1) % PAGES.length], next = PAGES[(i + 1) % PAGES.length];
     html += '<nav class="next" id="next" aria-label="More work">' +
       '<a class="next__main" href="work.html?id=' + next.id + '"><span class="label">Next — N° ' + num(next) + " · " + esc(next.tag) + "</span>" +
-        '<strong lang="ko">' + esc(next.title) + " →</strong><figure>" + media(next.cover, "", false, "(max-width: 720px) 100vw, 25vw") + "</figure></a>" +
+        '<strong lang="ko">' + esc(next.title) + " →</strong><figure>" + media(next.cover, fit(next), false, "(max-width: 720px) 100vw, 25vw") + "</figure></a>" +
       '<div class="next__sub">' +
         '<a href="work.html?id=' + prev.id + '"><span class="label">← Previous — N° ' + num(prev) + '</span><span lang="ko">' + esc(prev.title) + "</span></a>" +
         '<a href="' + groupHref + '"><span class="label">Index</span><span>All ' + groupName.toLowerCase() + " (" + pad(PAGES.length) + ")</span></a>" +
