@@ -220,6 +220,7 @@ window.MEDIA_SIZES = {"sdf/lab_hero_pc":{"w":[1200,2400],"size":[2400,1600]},
 "bodoni/b1":{"w":[960,1512],"size":[1512,1890]},
 "about/profile":{"w":[982,1966,2358],"size":[2358,2880]},
 "xmf/hero":{"w":[1200,2400,2880],"size":[2880,1274]},
+"xmf/poster":{"w":[430],"size":[430,602]},
 
 
 

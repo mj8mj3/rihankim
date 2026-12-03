@@ -178,6 +178,8 @@ window.WORKS = [
     medium: "Audio-reactive real-time visuals for stage LED, TouchDesigner",
     role: "LED Visual Production & Live Operation",
     artists: "Hi-Fi Un!corn, hrtz.wav, LUCY, THE FIX, YOUNHA",
+    poster: "xmf/poster.jpg",
+    posterCap: "Official poster, Xnterstellar Music Festival 2026",
     cover: "xmf/hero.jpg",
     hero: { video: "xmf/xmf_lucy_stage_15s.mp4", poster: "xmf/hero.jpg" },
     line: "XMF 2026 한국 아티스트 무대 LED 영상 중 일부를 TouchDesigner로 제작하고 현장에서 운용했다.",

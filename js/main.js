@@ -319,7 +319,7 @@
       : media(w.hero.img, "", true, w.hero.tall ? "(max-width: 720px) 100vw, 60vw" : "100vw", w.title);
 
     var side = facts(w) +
-      (w.poster ? '<figure class="poster"><button class="poster__open" type="button" data-full="' + largest(w.poster) + '" aria-label="Poster — view large">' + media(w.poster, "", false, "96px") + '</button><figcaption>Poster<br>Click to enlarge ↗</figcaption></figure>' : "");
+      (w.poster ? '<figure class="poster"><button class="poster__open" type="button" data-full="' + largest(w.poster) + '" aria-label="Poster — view large">' + media(w.poster, "", false, "96px") + '</button><figcaption>' + esc(w.posterCap || "Poster") + '<br>Click to enlarge ↗</figcaption></figure>' : "");
     var btns = (w.site ? '<a class="btn btn--solid" href="' + w.site + '" target="_blank" rel="noopener">Visit site <span>↗</span></a>' : "") +
       '<a class="btn" href="#next">Next work <span>↓</span></a>' +
       '<a class="btn" href="#contact">Enquire <span>→</span></a>';
