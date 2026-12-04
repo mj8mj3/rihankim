@@ -189,7 +189,7 @@ window.WORKS = [
         "Left or Right, 어리버리, sunday morning, 사랑은 어쩌고, 발아, 뜨거, 못 죽는 기사와 비단 요람, Don't Look Back, HIGH, Rock like star — 곡의 성격에 맞춰 화면의 재료와 움직임을 달리했다."
       ] },
       { t: "full", src: "xmf/xmf_lucy_reactive_v2_12s.mp4", narrow: true, cap: "Reactive visuals — LUCY" },
-      { t: "full", src: "xmf/xmf_hrtzwav_reactive_12s.mp4", max: 660, cap: "Reactive visuals — hrtz.wav" },
+      { t: "trio", src: ["xmf/xmf_lucy_reactive4_12s.mp4", "xmf/xmf_hrtzwav_reactive_12s.mp4", "xmf/xmf_hrtzwav_reactive3_12s.mp4"], cap: "Reactive visuals — LUCY, hrtz.wav" },
       { t: "section", h: "On site — 2026.09.29–10.04", ko: ["작업실에서 영상을 준비하고, 무대 설치부터 리허설, 공연까지 현장에서 LED 영상을 직접 운용했다."] },
       { t: "trio", src: ["xmf/site02.jpg", "xmf/site03.jpg", "xmf/site04.jpg"], cap: "Stage build" },
       { t: "full", src: "xmf/xmf_live_01_ledstage.mp4", narrow: true, cap: "LED stage — on site" },
