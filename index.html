@@ -277,10 +277,10 @@ body:not(.home) .hero-c,body:not(.home) .flow{opacity:0;transition:opacity .3s}
 
 .dt .webteams{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}
 @media (max-width:900px){.dt .webteams{grid-template-columns:1fr 1fr}}
-/* 창(작업·소개·상세)을 스크롤할 때 내용이 이름·메뉴 밑으로 지나가며 겹치지 않게: 창이 열렸을 때만 메뉴 뒤에 창과 같은 색 바탕을 깔고 아래 끝은 서서히 사라지게(선 없음) */
+/* 창(작업·소개·상세)을 스크롤할 때 내용이 이름·메뉴 밑으로 지나가며 겹치지 않게: 창이 열렸을 때만 메뉴 뒤에 창과 같은 색 바탕을 깔고 아래 끝은 흐림 없이 바로 끊음(사용자 지시) */
 body:not(.home) .top{mix-blend-mode:normal;color:var(--ink)}
-.top::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 24px);z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;
-  background:linear-gradient(180deg,#0c0c0b 0,#0c0c0b calc(100% - 24px),rgba(12,12,11,0))}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:#0c0c0b}
 body:not(.home) .top::before{opacity:1}
 /* ---------- 작품 상세 (#w/아이디) ---------- */
 .panel.detail{padding-top:120px!important;background:rgba(12,12,11,.97)}
