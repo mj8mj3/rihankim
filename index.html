@@ -18,8 +18,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="js/works.js?v=61"></script>
-<script src="js/media-sizes.js?v=62"></script>
+<script src="js/works.js?v=62"></script>
+<script src="js/media-sizes.js?v=63"></script>
 <script>
 // 언어: 기본 영어. KO/EN 단추로 바꾸면 기억하고 다시 그림
 (function(){var qL=(location.search.match(/[?&]lang=(en|ko)/)||[])[1];if(qL)localStorage.setItem("rk-lang",qL);var L=localStorage.getItem("rk-lang")||"en";document.documentElement.dataset.lang=L;document.documentElement.lang=L;window.RK_LANG=L;
@@ -522,7 +522,7 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
   // Net 화면의 LIST·GRID: 작업 화면으로 돌아가며 그 보기로
   document.querySelectorAll("[data-goview]").forEach(function(a){a.addEventListener("click",function(){var v=a.dataset.goview;setTimeout(function(){var b=document.querySelector('[data-view="'+v+'"]');if(b)b.click()},0)})});
   // 두 큰 낱말: 누르면 그 분야만 남기고, 다시 누르면 전체
-  var ART=/media art|installation|space/i;
+  var ART=/media art|installation|space|photo/i;
   document.querySelectorAll("[data-filter]").forEach(function(b){b.addEventListener("click",function(){
     document.querySelectorAll("[data-filter]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     var f=b.dataset.filter==="all"?null:b.dataset.filter;

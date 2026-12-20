@@ -403,6 +403,27 @@ window.WORKS = [
     ]
   },
   {
+    id: "photography",
+    tag: "Photography",
+    title: "Photography",
+    titleEn: "Single · Series",
+    year: 2026,
+    period: "2026",
+    medium: "Digital photography — 1 single work, a series of 5",
+    credit: "Personal work — shooting & retouching",
+    cover: "photo/p1.jpg",
+    hero: { img: "photo/single.jpg" },
+    line: "단일 — 밤 물 위의 배. 어두운 수면 위에 떠 있는 배를 찍었다.",
+    blocks: [
+      { t: "section", h: "Series", ko: ["물가와 숲, 가지를 담은 연작 5점."] },
+      { t: "full", src: "photo/p1.jpg" },
+      { t: "full", src: "photo/p2.jpg" },
+      { t: "full", src: "photo/p3.jpg" },
+      { t: "full", src: "photo/p4.jpg" },
+      { t: "full", src: "photo/p5.jpg" }
+    ]
+  },
+  {
     id: "transparent",
     tag: "Media Art",
     title: "투명해진 공간",
