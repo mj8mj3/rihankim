@@ -150,7 +150,7 @@ window.WORKS = [
     credit: "Team houseCall (하우스콜)",
     collab: "화성시 향토무형문화재 승무보존위원회",
     cover: "seungmu/s07.jpg",
-    hero: { video: "seungmu/preview.mp4", poster: "seungmu/preview-poster.webp" },
+    hero: { video: "seungmu/preview_b.mp4", poster: "seungmu/preview_b-poster.webp" },
     line: "망자의 안녕을 비는 춤 승무와 함께, 용주사의 밤에서 낮으로 이어지는 프로젝션 매핑.",
     blocks: [
       { t: "text", ko: [
