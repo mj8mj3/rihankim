@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="js/works.js?v=61"></script>
-<script src="js/media-sizes.js?v=59"></script>
+<script src="js/media-sizes.js?v=62"></script>
 <script>
 // 언어: 기본 영어. KO/EN 단추로 바꾸면 기억하고 다시 그림
 (function(){var qL=(location.search.match(/[?&]lang=(en|ko)/)||[])[1];if(qL)localStorage.setItem("rk-lang",qL);var L=localStorage.getItem("rk-lang")||"en";document.documentElement.dataset.lang=L;document.documentElement.lang=L;window.RK_LANG=L;
@@ -43,7 +43,7 @@
   --paper:#f1eee8; --paper-ink:#141412;
   --mono:"Pretendard Variable",Pretendard,system-ui,sans-serif;
   --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
-  --pad:clamp(20px,3.2vw,48px);
+  --pad:clamp(16px,3.2vw,48px);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -359,6 +359,7 @@ body:not(.home) .top::before{opacity:1}
 .dt .fnav button[aria-current]{color:#0c0c0b;background:var(--ink);border-color:var(--ink)}
 .dt .facet>.b:first-child{margin-top:clamp(32px,4vw,56px)}
 body{word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:900px){.dt{padding-left:0;padding-right:0}.about .cols{grid-template-columns:1fr!important}.about p.big{max-width:none}}
 </style>
 </head>
 <body>
