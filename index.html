@@ -483,6 +483,15 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
 (function(){var W=window.WORKS||[];W.forEach(function(w){
  if(w.id==="sdf2026"&&w.blocks){var i=w.blocks.findIndex(function(b){return b.t==="pair"&&/web3_pc/.test(b.src[0])});if(i>=0){var n=w.blocks[i+1]&&w.blocks[i+1].t==="phones"?2:1;w.blocks.splice(i,n,{t:"webfull"})}}
  if(w.id==="gongbaek")w.hero={img:"assets/media/v9/c1845f37b6.webp",max:2400};});})();</script>
+<script>window.RK_DRAFT={"booth": "assets/media/v9/sdf_booth.webp", "labid": "assets/media/v9/sdf_labid.webp", "gbid": "assets/media/v9/sdf_gbid.webp", "gbcap": "assets/media/v9/sdf_gbcap.webp", "pcs": "assets/media/v9/sdf_pcs.webp"};
+(function(){var D=window.RK_DRAFT;(window.WORKS||[]).forEach(function(w){
+ if(w.id==="gongbaek"&&w.blocks){var b=w.blocks;
+  var i=b.findIndex(function(x){return x.t==="pair"&&/t1_logo_white/.test(x.src[0])});if(i>=0)b.splice(i,1,{t:"full",src:D.gbid});
+  i=b.findIndex(function(x){return x.t==="pair"&&/t1_basket_pair/.test(x.src[0])});if(i>=0)b.splice(i+1,0,{t:"full",src:D.gbcap});
+  i=b.findIndex(function(x){return x.t==="full"&&/cover_mock_orig/.test(x.src)});}
+ if(w.id==="sdf2026"&&w.blocks){var b2=w.blocks,k=b2.findIndex(function(x){return x.t==="full"&&x.src===window.RK_LAB.pc});if(k>=0)b2[k]={t:"full",src:D.pcs};var L=window.RK_LAB;w.blocks=[{t:"full",src:D.booth},{t:"full",src:D.labid},{t:"full",src:L.layout},{t:"full",src:D.pcs},{t:"full",src:L.cap},{t:"webfull"},{t:"link",url:"https://2ndlab.kr",label:"Visit site — 2ndlab.kr ↗",center:true}];}
+});})();
+</script>
 <script>
 (function(){
   var MEDIA="assets/media/";
