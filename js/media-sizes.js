@@ -315,5 +315,5 @@ window.MEDIA_SIZES = {"photo/single":{"w":[1200,2400],"size":[2400,1600]},
 "sdf/lab_cover_F5F4F1":{"w":[1200,1600],"size":[1600,2000]},
 "sdf/lab_hero_F5F4F1":{"w":[1200,2400],"size":[2400,1600]},
 "sdf/lab_booth_orig":{"w":[1024],"size":[1024,768]},
-"sdf/bk/cover_mock_orig":{"w":[1200,1800],"size":[1800,1200]},
+"sdf/bk/cover_mock_cool":{"w":[1200,1800],"size":[1800,1200]},
 "sdf/web3_pc_main_orig":{"w":[1200,1920],"size":[1920,1080]}};

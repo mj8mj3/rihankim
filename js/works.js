@@ -53,7 +53,7 @@ window.WORKS = [
       { t: "mosaic", src: ["sdf/field/DSC00863.jpg", "sdf/field/DSC09989.jpg", "sdf/field/DSC00924.jpg"] },
       { t: "trio", src: ["sdf/field/DSC09961.jpg", "sdf/field/DSC00014.jpg", "sdf/field/DSC02647.jpg"] },
       { t: "mosaic", rev: true, src: ["sdf/field/DSC00024.jpg", "sdf/field/DSC01047.jpg", "sdf/field/IMG_7316.jpg"], cap: "Field research — 목포, 2026" },
-      { t: "full", src: "sdf/bk/cover_mock_orig.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
+      { t: "full", src: "sdf/bk/cover_mock_cool.png", narrow: true, cap: "Book — 257 × 182 mm, 90 pp., PUR binding" },
       { t: "pages", start: "sdf/bk/s06-07.png", src: [
           "sdf/bk/s02-03.png",
           "sdf/bk/s04-05.png",
