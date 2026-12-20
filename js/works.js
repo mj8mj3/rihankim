@@ -182,10 +182,10 @@ window.WORKS = [
     thumb: "xmf/thumb.jpg",
     poster: "xmf/poster.jpg",
     hero: { video: "xmf/xmf_lucy_stage_15s.mp4", poster: "xmf/hero.jpg" },
-    line: "XMF 2026 한국 아티스트 무대 LED 영상을 TouchDesigner로 제작하고 현장에서 운용했다.",
+    line: "XMF 2026에서 한국 아티스트 팀의 무대 LED 영상을 맡아 TouchDesigner로 제작하고 현장에서 운용했다.",
     blocks: [
       { t: "text", ko: [
-        "XMF 2026 한국 아티스트 무대 LED 영상을 TouchDesigner로 제작하고 현장에서 운용했다. 이 페이지에는 Hi-Fi Un!corn, hrtz.wav, LUCY, THE FIX, YOUNHA 무대의 곡별 영상을 모았다. 공연 중에는 소리에 반응하도록 실시간으로 돌렸다.",
+        "XMF 2026에서 한국 아티스트 팀의 무대 LED 영상을 맡아 TouchDesigner로 제작하고 현장에서 운용했다. 이 페이지에는 Hi-Fi Un!corn, hrtz.wav, LUCY, THE FIX, YOUNHA 무대의 곡별 영상을 모았다. 공연 중에는 소리에 반응하도록 실시간으로 돌렸다.",
         "Left or Right, 어리버리, sunday morning, 사랑은 어쩌고, 발아, 뜨거, 못 죽는 기사와 비단 요람, Don't Look Back, HIGH, Rock like star — 곡의 성격에 맞춰 화면의 재료와 움직임을 달리했다."
       ] },
       { t: "full", src: "xmf/xmf_lucy_reactive_v2_12s.mp4", narrow: true, cap: "Reactive visuals — LUCY" },
@@ -298,8 +298,7 @@ window.WORKS = [
           "기획 초반 노트에서는 '시간의 흔적, 낡음의 미학'을 붙잡았다. 새것을 낡아 보이게 만드는 대신 시간이 만든 흔적을 그대로 담은 사물을 인사이트 트립에서 모으고 고쳐 두자는 방향이다. 현장 답사에서는 뻥 뚫린 공간을 반투명 천으로 감싸 아늑하게 만들고, 2층에서 투사하는 방법을 고민했다."
         ] },
         { t: "trio", src: ["garage3/pl_rihan1.jpg", "garage3/pl_rihan2.jpg", "garage3/pl_rihan3.jpg"] },
-        { t: "pair", src: ["garage3/pl_rihan4.jpg", "garage3/pl_rihan5.jpg"], cap: "Personal planning notes & site survey" },
-        { t: "full", src: "garage3/pl_trip.jpg", narrow: true, cap: "Insight trip — 강릉, 2026.08.10–11" }
+        { t: "pair", src: ["garage3/pl_rihan4.jpg", "garage3/pl_rihan5.jpg"], cap: "Personal planning notes & site survey" }
       ] },
       { id: "branding", label: "Branding", credit: "Team MOIN — branding & graphics by the branding team", blocks: [
         { t: "text", ko: [

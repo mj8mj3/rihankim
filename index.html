@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="js/works.js?v=60"></script>
+<script src="js/works.js?v=61"></script>
 <script src="js/media-sizes.js?v=59"></script>
 <script>
 // 언어: 기본 영어. KO/EN 단추로 바꾸면 기억하고 다시 그림
@@ -342,6 +342,17 @@ body:not(.home) .top::before{opacity:1}
 .dt .b{margin-top:clamp(48px,6vw,96px)}
 .dt .pager{font-size:clamp(15px,1.2vw,18px)}
 .dt figure.b[style*="max-width"]{margin-left:auto;margin-right:auto}
+/* detail: image first, equal rows, centred narrow */
+.dt .dhero{margin-top:clamp(32px,4vw,56px)}
+.dt .dhero+.opener{margin-top:clamp(32px,4vw,56px)}
+.dt .tallop{display:grid;grid-template-columns:minmax(0,720px) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:start;margin-top:clamp(32px,4vw,56px)}
+.dt .tallop .dhero{margin-top:0}
+.dt .tallop .opener{margin-top:0;grid-template-columns:1fr;gap:28px;position:sticky;top:96px}
+.dt .tallop .opener .line{order:-1}
+.dt .row2,.dt .row3{display:flex;align-items:flex-start}
+.dt .row2>div,.dt .row3>div{flex:1 1 0;min-width:0}
+.dt .narrow,.dt figure.b[style*="max-width"]{margin-left:auto;margin-right:auto}
+@media (max-width:900px){.dt .tallop{grid-template-columns:1fr}.dt .tallop .opener{position:static}.dt .row3{flex-direction:column}.dt .row3>div{flex:none!important;width:100%}}
 </style>
 </head>
 <body>
@@ -655,10 +666,14 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
     var body=w.facets?w.facets.map(function(f){return'<section class="b txt"><h2>'+esc(f.label)+'</h2><div class="body">'+(f.credit?'<p>'+esc(f.credit)+"</p>":"")+"</div></section>"+f.blocks.map(blk).join("")}).join(""):(w.blocks||[]).map(blk).join("");
     var i=ALLW.indexOf(w),pv=ALLW[(i+ALLW.length-1)%ALLW.length],nx=ALLW[(i+1)%ALLW.length];
     document.getElementById("dtBody").innerHTML='<h1>'+esc(w.title)+"</h1>"+(w.titleEn?'<p class="sub">'+esc(w.titleEn)+"</p>":"")+
-      '<div class="opener">'+facts(w)+(w.line?'<p class="line">'+esc(w.line)+"</p>":"<span></span>")+"</div>"+
-      (hero?'<figure class="dhero'+(w.hero.tall?" tall":"")+'"'+(w.hero.max?' style="max-width:'+w.hero.max+'px"':"")+'>'+hero+"</figure>":"")+body+
+      (function(){var op='<div class="opener">'+facts(w)+(w.line?'<p class="line">'+esc(w.line)+"</p>":"<span></span>")+"</div>",
+        fg=hero?'<figure class="dhero'+(w.hero.tall?" tall":"")+'"'+(w.hero.max?' style="max-width:'+w.hero.max+'px"':"")+'>'+hero+"</figure>":"";
+        return w.hero&&w.hero.tall&&hero?'<div class="tallop">'+fg+op+"</div>":fg+op})()+body+
       '<nav class="pager"><a href="#w/'+pv.id+'">← '+esc(pv.title)+'</a><a href="#w/'+nx.id+'">'+esc(nx.title)+" →</a></nav>";
-    document.title=w.title+" — Rihan Kim";return true}
+    fitRows(document.getElementById("dtBody"));document.title=w.title+" — Rihan Kim";return true}
+  function fitRows(root){root.querySelectorAll(".row2>div,.row3>div").forEach(function(d){var m=d.querySelector("img,video");if(!m)return;
+    function set(){var a=m.tagName==="VIDEO"?m.videoWidth/m.videoHeight:m.naturalWidth/m.naturalHeight;if(a>0)d.style.flex=a+" 1 0"}
+    if(m.tagName==="VIDEO"){if(m.readyState>=1)set();else m.addEventListener("loadedmetadata",set)}else{if(m.complete&&m.naturalWidth)set();else m.addEventListener("load",set)}})}
   /* ---------- panels router ---------- */
   var panels=["works","net","about"],closeBtn={};
   function route(){
