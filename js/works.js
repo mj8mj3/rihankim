@@ -41,7 +41,7 @@ window.WORKS = [
     exhibition: "서울디자인페스티벌 2026 (SDF 2026) — 2nd LAB",
     medium: "Basket series (heat-pressed fishing net), brand identity, book (257 × 182 mm, 90 pp.), postcard, films",
     role: "Team 1 — branding, book editing & layout, photography",
-    cover: "sdf/t1_basket_scenec.png",
+    cover: "sdf/t1_basket_scenef.png",
     hero: { img: "sdf/t1_film_seat.jpg" },
     line: "목포의 폐어망 세 겹을 열로 압착해 만든 바스켓. 바다에서 잡던 소재가 일상에서 담는 사물이 된다.",
     blocks: [
