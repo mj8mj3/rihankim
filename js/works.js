@@ -182,10 +182,10 @@ window.WORKS = [
     thumb: "xmf/thumb.jpg",
     poster: "xmf/poster.jpg",
     hero: { video: "xmf/xmf_lucy_stage_15s.mp4", poster: "xmf/hero.jpg" },
-    line: "XMF 2026 한국 아티스트 무대 LED 영상 중 일부를 TouchDesigner로 제작하고 현장에서 운용했다.",
+    line: "XMF 2026 한국 아티스트 무대 LED 영상을 TouchDesigner로 제작하고 현장에서 운용했다.",
     blocks: [
       { t: "text", ko: [
-        "XMF 2026 한국 아티스트 무대 LED 영상 중 일부를 TouchDesigner로 제작하고 현장에서 운용했다. 이 페이지에는 그중 직접 만든 Hi-Fi Un!corn, hrtz.wav, LUCY, THE FIX, YOUNHA 무대의 곡별 영상을 모았다. 공연 중에는 소리에 반응하도록 실시간으로 돌렸다.",
+        "XMF 2026 한국 아티스트 무대 LED 영상을 TouchDesigner로 제작하고 현장에서 운용했다. 이 페이지에는 Hi-Fi Un!corn, hrtz.wav, LUCY, THE FIX, YOUNHA 무대의 곡별 영상을 모았다. 공연 중에는 소리에 반응하도록 실시간으로 돌렸다.",
         "Left or Right, 어리버리, sunday morning, 사랑은 어쩌고, 발아, 뜨거, 못 죽는 기사와 비단 요람, Don't Look Back, HIGH, Rock like star — 곡의 성격에 맞춰 화면의 재료와 움직임을 달리했다."
       ] },
       { t: "full", src: "xmf/xmf_lucy_reactive_v2_12s.mp4", narrow: true, cap: "Reactive visuals — LUCY" },
