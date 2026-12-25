@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="js/works.js?v=62"></script>
+<script src="js/works.js?v=64"></script>
 <script src="js/media-sizes.js?v=63"></script>
 <script>
 // 언어: 기본 영어. KO/EN 단추로 바꾸면 기억하고 다시 그림
@@ -357,6 +357,10 @@ body:not(.home) .top::before{opacity:1}
 .dt .row2>div,.dt .row3>div{flex:1 1 0;min-width:0}
 .dt .narrow,.dt figure.b[style*="max-width"]{margin-left:auto;margin-right:auto}
 @media (max-width:900px){.dt .tallop{grid-template-columns:1fr}.dt .tallop .opener{position:static}.dt .row3{flex-direction:column}.dt .row3>div{flex:none!important;width:100%}}
+.dt .lead>div{min-width:0}
+.dt .lead .b{margin-top:28px}
+.dt .lead .txt{display:block}
+.dt .lead .txt .body{max-width:38em}
 .dt .fnav{position:sticky;top:64px;z-index:5;display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(48px,6vw,96px);padding:16px 0;background:#0c0c0b;border-bottom:1px solid var(--line)}
 .dt .fnav button{font:inherit;font-size:13px;color:var(--dim);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
 .dt .fnav button:hover{color:var(--ink);border-color:var(--ink)}
@@ -685,11 +689,13 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
   function renderDetail(id){var w=ALLW.filter(function(x){return x.id===id})[0];
     if(!w){var c=W.filter(function(x){return x.id===id&&x.card})[0];if(!c)return false;w={};for(var k in c)w[k]=c[k];w.hero={img:c.cover,tall:true};w.blocks=[]}
     var hero="";if(w.hero){hero=w.hero.video?'<video src="'+MEDIA+w.hero.video+'" poster="'+(w.hero.poster?img(w.hero.poster,true):"")+'" autoplay muted loop playsinline></video>':md(w.hero.img,w.hero.tall?"720px":"100vw",true)}
-    var bl=(w.blocks||[]).slice(),side="";if(w.hero&&w.hero.tall&&!w.facets){while(bl.length&&bl[0].t==="text")side+=blk(bl.shift())}
+    var bl=(w.blocks||[]).slice(),side="";var under="",lead=!w.facets&&!(w.hero&&w.hero.tall);if(w.hero&&w.hero.tall&&!w.facets){while(bl.length&&bl[0].t==="text")side+=blk(bl.shift())}
+    if(lead)while(bl.length&&(bl[0].t==="text"||bl[0].t==="link")){var fb=bl.shift();if(fb.t==="link")under+=blk(fb);else side+=blk(fb)}
     var body=w.facets?'<nav class="fnav" id="fnav">'+w.facets.map(function(f,k){return'<button type="button" data-f="'+f.id+'"'+(k?"":' aria-current="true"')+'>'+esc(f.label)+"</button>"}).join("")+"</nav>"+w.facets.map(function(f,k){return'<div class="facet" data-f="'+f.id+'"'+(k?" hidden":"")+'>'+(f.credit?'<section class="b txt"><div class="body"><p>'+esc(f.credit)+"</p></div></section>":"")+f.blocks.map(blk).join("")+"</div>"}).join(""):bl.map(blk).join("");
     var i=Math.max(0,ALLW.map(function(x){return x.id}).indexOf(w.id)),pv=ALLW[(i+ALLW.length-1)%ALLW.length],nx=ALLW[(i+1)%ALLW.length];
     document.getElementById("dtBody").innerHTML='<h1>'+esc(w.title)+"</h1>"+(w.titleEn?'<p class="sub">'+esc(w.titleEn)+"</p>":"")+
-      (function(){var op='<div class="opener'+(side?" withtxt":"")+'">'+facts(w)+(w.line?'<p class="line">'+esc(w.line)+"</p>":"<span></span>")+(side?'<div class="sidetxt">'+side+"</div>":"")+"</div>",
+      (function(){var ln=w.line?'<p class="line">'+esc(w.line)+"</p>":"";
+        var op=lead?'<div class="opener lead"><div>'+facts(w)+under+"</div><div>"+ln+side+"</div></div>":'<div class="opener'+(side?" withtxt":"")+'">'+facts(w)+(w.line?'<p class="line">'+esc(w.line)+"</p>":"<span></span>")+(side?'<div class="sidetxt">'+side+"</div>":"")+"</div>",
         fg=hero?'<figure class="dhero'+(w.hero.tall?" tall":"")+'"'+(w.hero.max?' style="max-width:'+w.hero.max+'px"':"")+'>'+hero+"</figure>":"";
         return w.hero&&w.hero.tall&&hero?'<div class="tallop">'+fg+op+"</div>":fg+op})()+body+
       '<nav class="pager"><a href="#w/'+pv.id+'">← '+esc(pv.title)+'</a><a href="#w/'+nx.id+'">'+esc(nx.title)+" →</a></nav>";
