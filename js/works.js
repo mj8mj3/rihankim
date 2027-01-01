@@ -102,6 +102,38 @@ window.WORKS = [
     ]
   },
   {
+    id: "moonjar",
+    tag: "Media Art",
+    title: "달항아리, 숨",
+    titleEn: "Moon Jar, Breath",
+    year: 2026,
+    period: "2026",
+    award: "제2회 대한민국 AI 창조공모대전 입선",
+    medium: "단채널 영상, 3D 애니메이션, 소리",
+    duration: "58\"",
+    credit: "개인 작업",
+    cover: "v9/moonjar_cover.webp",
+    hero: { img: "v9/moonjar_hero.webp" },
+    line: "비워 두었기에 담을 수 있다.",
+    // en: 영어 화면에서 같은 이름의 값을 바꿔 넣는다(블록의 en은 ko 자리에).
+    en: {
+      award: "2nd Korea AI Creative Art Competition 2026 — Selected Entry",
+      medium: "Single-channel video, 3D animation, sound",
+      credit: "Personal work",
+      line: "It can hold because it was left empty."
+    },
+    blocks: [
+      { t: "text", ko: [
+        "달항아리는 위아래 두 반구를 따로 빚어 이어 붙인 그릇이다. 살짝 어긋난 이음매와 비어 있는 넉넉한 몸은 완벽함보다 너그러움을, 채움보다 비움을 이야기한다.",
+        "흰 항아리에 매화와 대나무가 한 획씩 그려지고, 그림이 끝나면 시선은 비어 있는 안으로 들어가 숨을 고른다. 올려다본 입구에 보름달이 겹친다. 달을 닮은 그릇이 달을 품는다. 비워 두었기에 담을 수 있다."
+      ], en: [
+        "A moon jar is two bowls joined into one. Its uneven seam and ample, empty body speak of generosity rather than perfection. When the painting on its skin is done, the gaze goes inside, and the full moon fills its mouth. It can hold because it was left empty."
+      ] },
+      { t: "yt", id: "ngaarxmIzl8", center: true, ar: "9 / 16", max: 450 },
+      { t: "grid", cols: 3, src: ["v9/moonjar_s1.webp", "v9/moonjar_s2.webp", "v9/moonjar_s3.webp", "v9/moonjar_s4.webp", "v9/moonjar_s5.webp", "v9/moonjar_s6.webp"] }
+    ]
+  },
+  {
     id: "gwannyeom",
     tag: "Media Art",
     title: "관념 속의 집",

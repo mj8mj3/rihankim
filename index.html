@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script src="js/works.js?v=64"></script>
+<script src="js/works.js?v=65"></script>
 <script src="js/media-sizes.js?v=63"></script>
 <script>
 // 언어: 기본 영어. KO/EN 단추로 바꾸면 기억하고 다시 그림
@@ -26,6 +26,7 @@
   if(L!=="en")return;
   var EN={sdf2026:{t:"2nd LAB",s:"SDF 2026 — Joint booth identity",x:"Seoul Design Festival 2026"},
     gongbaek:{t:"Empty [ ] Lifespan",s:"2nd LAB Team 1",x:"Seoul Design Festival 2026 — 2nd LAB"},
+    moonjar:{t:"Moon Jar, Breath",s:"",x:""},
     gwannyeom:{t:"House In Mind",s:"",x:"2026 HCF Media Art Show"},
     seungmu:{t:"Seungmu",s:"Team houseCall",x:"2026 HCF Media Art Show"},
     xmf:{t:"XMF 2026",s:"Stage LED Visuals",x:"XMF 2026 (Xnterstellar Music Festival)"},
@@ -35,7 +36,8 @@
     transparent:{t:"A Space Turned Transparent",s:"",x:"pinned sejong (Group exhibition)"},
     algomi:{t:"Algomi",s:"Algorithm + Me",x:""},mi:{t:"美 — Beauty",s:"",x:""},
     bodoni:{t:"Bodoni",s:"Type Specimen Poster",x:""},lake:{t:"Lake for your own",s:"",x:""}};
-  (window.WORKS||[]).forEach(function(w){var e=EN[w.id];if(!e)return;w.title=e.t;w.titleEn=e.s;w.exhibition=e.x;if(!e.x)w.place=""})})();
+  (window.WORKS||[]).forEach(function(w){var e=EN[w.id];if(!e)return;w.title=e.t;w.titleEn=e.s;w.exhibition=e.x;if(!e.x)w.place=""});
+  (window.WORKS||[]).forEach(function(w){for(var k in w.en)w[k]=w.en[k];(w.blocks||[]).forEach(function(b){if(b.en)b.ko=b.en})})})();
 </script>
 <style>
 :root{
@@ -518,7 +520,7 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
   var list=document.getElementById("list"),grid=document.getElementById("grid");
   W.forEach(function(w,i){
     var r=document.createElement("a");r.className="row";r.href=href(w);r.dataset.cursor="OPEN";r.dataset.cover=w.cover||"";
-    r.innerHTML='<span class="t">'+esc(w.title)+'<em>'+esc(w.titleEn||"")+'</em></span><span class="m tag">'+esc(w.tag||"")+'</span><span class="m ex">'+esc(w.exhibition||w.place||"—")+'</span><span class="mono" style="color:var(--dim);text-align:right">'+w.year+'</span>';
+    r.innerHTML='<span class="t">'+esc(w.title)+'<em>'+esc(w.titleEn||"")+'</em></span><span class="m tag">'+esc(w.tag||"")+'</span><span class="m ex">'+esc(w.exhibition||w.award||w.place||"—")+'</span><span class="mono" style="color:var(--dim);text-align:right">'+w.year+'</span>';
     list.appendChild(r);
     var c=document.createElement("a");c.className="card";c.href=href(w);c.dataset.cursor="OPEN";
     c.innerHTML='<div class="ph"><img loading="lazy" alt="'+esc(w.title)+'" src="'+img(w.cover)+'"></div><div class="t">'+esc(w.title)+'</div><div class="m">'+esc(w.tag||"")+' · '+w.year+'</div>';
@@ -591,7 +593,7 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
     nodes.forEach(function(m){m.el.classList.toggle("hi",!!n&&m===n);m.el.classList.toggle("lo",!!n&&!nb[m.id])});
     edges.forEach(function(e){var on=n&&(e.a===n||e.b===n||(!n.hub&&nb[e.b.id]===1&&nb[e.a.id]));e.el.classList.toggle("hi",!!on);e.el.classList.toggle("lo",!!n&&!on)});
     if(n&&n.w){card.querySelector("img").src=img(n.w.cover);card.querySelector(".t").textContent=n.w.title;
-      card.querySelector(".m").textContent=(n.w.exhibition||n.w.place||"")+" — "+edges.filter(function(e){return e.a===n}).map(function(e){return e.why}).join(" · ");
+      card.querySelector(".m").textContent=(n.w.exhibition||n.w.award||n.w.place||"")+" — "+edges.filter(function(e){return e.a===n}).map(function(e){return e.why}).join(" · ");
       card.classList.add("show")}else card.classList.remove("show");
   }
   function kick(){if(!raf)raf=requestAnimationFrame(step)}
@@ -680,8 +682,8 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
     case"webfull":var R=window.RK_WEB;return'<figure class="b">'+md(R.main)+'</figure><div class="b webteams">'+R.teams.map(function(x){return"<div>"+md(x)+"</div>"}).join("")+"</div>";
     case"list":return'<section class="b txt"><div class="body">'+(b.items||[]).map(function(x){return"<p>"+esc(x)+"</p>"}).join("")+"</div></section>";
   }return""}
-  function facts(w){var L=KO?["연도","장소","전시","주최·후원","후원","매체","크기","길이","역할","크레딧","협업","작가"]:["Date","Place","Exhibition","Organized by","Supported by","Medium","Size","Duration","Role","Credit","Collaboration","Artists"];
-    var v=[w.period||w.year,w.place,w.exhibition,w.organizer,w.supported,w.medium,w.size,w.duration,w.role,w.credit,w.collab,w.artists];
+  function facts(w){var L=KO?["연도","장소","전시","수상","주최·후원","후원","매체","크기","길이","역할","크레딧","협업","작가"]:["Date","Place","Exhibition","Award","Organized by","Supported by","Medium","Size","Duration","Role","Credit","Collaboration","Artists"];
+    var v=[w.period||w.year,w.place,w.exhibition,w.award,w.organizer,w.supported,w.medium,w.size,w.duration,w.role,w.credit,w.collab,w.artists];
     var h=v.map(function(x,i){return x?"<dt>"+L[i]+'</dt><dd>'+esc(x)+"</dd>":""}).join("");
     if(w.site)h+="<dt>"+(KO?"사이트":"Site")+'</dt><dd><a href="'+w.site+'" target="_blank" rel="noopener">'+esc(w.site.replace(/^https?:\/\//,"").replace(/\/$/,""))+"</a></dd>";
     return"<dl>"+h+"</dl>"}
