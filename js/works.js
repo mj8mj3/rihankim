@@ -14,7 +14,7 @@ window.WORKS = [
     duration: "58\"",
     credit: "개인 작업",
     cover: "v9/moonjar_cover.webp",
-    hero: { img: "v9/moonjar_hero_b.webp" },
+    hero: { img: "v9/moonjar_hero_c.webp" },
     line: "비워 두었기에 담을 수 있다.",
     // en: 영어 화면에서 같은 이름의 값을 바꿔 넣는다(블록의 en은 ko 자리에).
     en: {
