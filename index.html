@@ -373,11 +373,11 @@ body{word-break:keep-all;overflow-wrap:break-word}
 .top{align-items:baseline}.top .name,.top nav a b{line-height:1.2;font-size:15px}
 body.home .top,body.home .lang{z-index:100;mix-blend-mode:normal}
 /* ---------- 상세 화면 뒤로가기: 내려도 늘 보임. 넓은 화면 = 왼쪽 여백(제목 높이), 좁은 화면 = 이름 옆 ---------- */
-.back{position:fixed;z-index:60;left:calc(var(--pad) - 14px);top:126px;display:flex;gap:8px;align-items:center;padding:10px 14px;font-size:15px;font-weight:500;line-height:1.2;color:var(--ink);border-radius:999px;transition:background .25s}
+.back{position:fixed;z-index:60;left:calc(var(--pad) - 14px);top:130px;display:flex;gap:8px;align-items:center;padding:10px 14px;font-size:15px;font-weight:500;line-height:1.2;color:var(--ink);border-radius:999px;transition:background .25s}
 .back[hidden]{display:none}
-.back .ar{font-size:22px;line-height:1;transition:transform .25s}.back:hover .ar{transform:translateX(-4px)}.back:hover{background:rgba(239,236,230,.1)}
+.back .ar{display:block;transition:transform .25s}.back:hover .ar{transform:translateX(-4px)}
 .back:focus-visible{outline:1px solid var(--ink)}
-@media (max-width:1499px){.back{left:calc(var(--pad) + 84px);top:calc(var(--pad) - 13px)}}
+@media (max-width:1749px){.back{left:calc(var(--pad) + 84px);top:calc(var(--pad) - 9px)}}
 @media (max-width:640px){.back{left:calc(var(--pad) - 10px);top:58px;padding:10px;background:rgba(12,12,11,.86)}
   .fnav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:48px;background:#0c0c0b}}
 </style>
@@ -396,7 +396,7 @@ body.home .top,body.home .lang{z-index:100;mix-blend-mode:normal}
   </nav>
 </header>
 
-<a class="back" id="back" href="#works" data-cursor="←" aria-label="Back" hidden><span class="ar" aria-hidden="true">←</span></a>
+<a class="back" id="back" href="#works" aria-label="Back" hidden><svg class="ar" viewBox="0 0 48 14" width="48" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M48 7H1M7.5 1 1 7l6.5 6"/></svg></a>
 <button class="lang" id="lang" data-cursor="LANGUAGE" aria-label="Switch language"><i data-l="en">EN</i>/<i data-l="ko">KO</i></button>
 <main id="top">
   <!-- 첫 화면 = 작품 자체. 실 수백 가닥이 커서에 걸리고, 누르면 튕기고, 길게 누르면 한 점으로 모인다 -->
