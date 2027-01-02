@@ -372,6 +372,14 @@ body{word-break:keep-all;overflow-wrap:break-word}
 @media (max-width:900px){.dt{padding-left:0;padding-right:0}.about .cols{grid-template-columns:1fr!important}.about p.big{max-width:none}}
 .top{align-items:baseline}.top .name,.top nav a b{line-height:1.2;font-size:15px}
 body.home .top,body.home .lang{z-index:100;mix-blend-mode:normal}
+/* ---------- 상세 화면 뒤로가기: 내려도 늘 보임. 넓은 화면 = 왼쪽 여백(제목 높이), 좁은 화면 = 이름 옆 ---------- */
+.back{position:fixed;z-index:60;left:calc(var(--pad) - 14px);top:126px;display:flex;gap:8px;align-items:center;padding:10px 14px;font-size:15px;font-weight:500;line-height:1.2;color:var(--ink);border-radius:999px;transition:background .25s}
+.back[hidden]{display:none}
+.back .ar{transition:transform .25s}.back:hover .ar{transform:translateX(-4px)}.back:hover{background:rgba(239,236,230,.1)}
+.back:focus-visible{outline:1px solid var(--ink)}
+@media (max-width:1499px){.back{left:calc(var(--pad) + 84px);top:calc(var(--pad) - 10px)}}
+@media (max-width:640px){.back{left:calc(var(--pad) - 10px);top:58px;padding:10px;background:rgba(12,12,11,.86)}
+  .fnav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:48px;background:#0c0c0b}}
 </style>
 </head>
 <body>
@@ -388,6 +396,7 @@ body.home .top,body.home .lang{z-index:100;mix-blend-mode:normal}
   </nav>
 </header>
 
+<a class="back" id="back" href="#works" data-cursor="BACK" hidden><span class="ar" aria-hidden="true">←</span><span data-ko="뒤로">Back</span></a>
 <button class="lang" id="lang" data-cursor="LANGUAGE" aria-label="Switch language"><i data-l="en">EN</i>/<i data-l="ko">KO</i></button>
 <main id="top">
   <!-- 첫 화면 = 작품 자체. 실 수백 가닥이 커서에 걸리고, 누르면 튕기고, 길게 누르면 한 점으로 모인다 -->
@@ -701,7 +710,7 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
         fg=hero?'<figure class="dhero'+(w.hero.tall?" tall":"")+'"'+(w.hero.max?' style="max-width:'+w.hero.max+'px"':"")+'>'+hero+"</figure>":"";
         return w.hero&&w.hero.tall&&hero?'<div class="tallop">'+fg+op+"</div>":fg+op})()+body+
       '<nav class="pager"><a href="#w/'+pv.id+'">← '+esc(pv.title)+'</a><a href="#w/'+nx.id+'">'+esc(nx.title)+" →</a></nav>";
-    fitRows(document.getElementById("dtBody"));(function(){var nv=document.getElementById("fnav");if(!nv)return;var pinNav=function(){var pn=nv.closest(".panel");if(!pn||!nv.isConnected)return;nv.style.top=(document.querySelector(".top").getBoundingClientRect().bottom-parseFloat(getComputedStyle(pn).paddingTop))+"px"};pinNav();addEventListener("resize",pinNav);nv.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    fitRows(document.getElementById("dtBody"));(function(){var nv=document.getElementById("fnav");if(!nv)return;var pinNav=function(){var pn=nv.closest(".panel");if(!pn||!nv.isConnected)return;nv.style.top=(document.querySelector(".top").getBoundingClientRect().bottom-parseFloat(getComputedStyle(pn).paddingTop)+(innerWidth<=640?46:0))+"px"};pinNav();addEventListener("resize",pinNav);nv.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
       nv.querySelectorAll("button").forEach(function(x){if(x===b)x.setAttribute("aria-current","true");else x.removeAttribute("aria-current")});
       document.querySelectorAll("#dtBody .facet").forEach(function(d){d.hidden=d.dataset.f!==b.dataset.f});
       var dp=document.getElementById("detail");dp.scrollTo({top:nv.offsetTop-24,behavior:"smooth"})})})();document.title=w.title+" — Rihan Kim";return true}
@@ -710,13 +719,18 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
     if(m.tagName==="VIDEO"){if(m.readyState>=1)set();else m.addEventListener("loadedmetadata",set)}else{if(m.complete&&m.naturalWidth)set();else m.addEventListener("load",set)}})}
   /* ---------- panels router ---------- */
   var panels=["works","net","about"],closeBtn={};
+  // 뒤로 = 상세로 들어오기 전 화면(Works 목록·그리드 또는 Net), 보던 높이 그대로
+  var backEl=document.getElementById("back"),from="works",cur="",pos={};
   function route(){
+    var nid=location.hash.slice(1),wasD=/^w\//.test(cur),isD=/^w\//.test(nid);
+    if(isD&&!wasD){from=cur==="net"?"net":"works";if(panels.indexOf(cur)>=0)pos[cur]=document.getElementById(cur).scrollTop;backEl.href="#"+from}
+    backEl.hidden=!isD;cur=nid;
     var id=location.hash.slice(1),dp=document.getElementById("detail");
     if(/^w\//.test(id)&&renderDetail(id.slice(2))){dp.hidden=false;requestAnimationFrame(function(){dp.classList.add("open")});dp.scrollTop=0;id="works-detail"}
     else{dp.classList.remove("open");setTimeout(function(){if(!dp.classList.contains("open")){dp.hidden=true;dp.querySelectorAll("video").forEach(function(v){v.pause()})}},450);if(!/^w\//.test(id))document.title="Rihan Kim"}
     if(id==="contact"){var t=document.getElementById(id);if(t)t.scrollIntoView({behavior:"smooth"})}
     panels.forEach(function(p){var el=document.getElementById(p),on=p===id;
-      if(on){el.hidden=false;requestAnimationFrame(function(){el.classList.add("open")});el.scrollTop=0}
+      if(on){el.hidden=false;requestAnimationFrame(function(){el.classList.add("open")});el.scrollTop=wasD&&p===from?pos[p]||0:0}
       else{el.classList.remove("open");setTimeout(function(){if(!el.classList.contains("open"))el.hidden=true},450)}
       var a=document.querySelector('.top nav a[href="#'+p+'"]');if(a){if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}});
     closeBtn.hidden=panels.indexOf(id)<0;
@@ -727,7 +741,7 @@ window.RK_WEB={"main": "assets/media/v9/6362261610.webp", "mainAr": 1.6, "teams"
   addEventListener("scroll",homeState,{passive:true});addEventListener("hashchange",homeState);homeState();
   document.querySelectorAll('.top nav a[href^="#"]').forEach(function(a){a.addEventListener("click",function(e){var id=a.getAttribute("href").slice(1);var t=document.getElementById(id);if(t&&id==="contact"){e.preventDefault();var h=location.hash.slice(1),open=panels.indexOf(h)>=0||/^w\//.test(h);history.replaceState(null,"","#"+id);if(open){route();homeState()}setTimeout(function(){t.scrollIntoView({behavior:"smooth"})},open?120:0)}})});
   document.querySelector(".top .name").addEventListener("click",function(e){e.preventDefault();if(location.hash)location.hash="";scrollTo({top:0,behavior:"smooth"})}); // 이름 = 처음 화면으로(열린 창 닫기)
-  addEventListener("keydown",function(e){if(e.key!=="Escape")return;var h=location.hash.slice(1);if(/^w\//.test(h))location.hash="works";else if(panels.indexOf(h)>=0)location.hash=""});
+  addEventListener("keydown",function(e){if(e.key!=="Escape")return;var h=location.hash.slice(1);if(/^w\//.test(h))location.hash=from;else if(panels.indexOf(h)>=0)location.hash=""});
 
   /* ---------- the piece: room from inside ---------- */
   // 바닥·천장·양옆 벽·안쪽 벽으로 닫힌 상자 공간을 촘촘한 빛 점으로 짓는다(정면에서 보면 깊이가 생기는 아나모픽 방).
